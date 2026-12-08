@@ -54,7 +54,10 @@ export async function GET(req: Request) {
         code_verifier: verifier,
       }),
     })
-    if (!tokenRes.ok) return fail('google')
+    if (!tokenRes.ok) {
+      console.error('Google token exchange failed', tokenRes.status, await tokenRes.text())
+      return fail('google')
+    }
     const { id_token } = (await tokenRes.json()) as { id_token?: string }
     if (!id_token) return fail('google')
 
@@ -62,7 +65,10 @@ export async function GET(req: Request) {
     // we still check audience, issuer, expiry and that the email is verified.
     const c = decodeJwtPayload(id_token)
     const issOk = c.iss === 'https://accounts.google.com' || c.iss === 'accounts.google.com'
-    if (!issOk || c.aud !== e.GOOGLE_CLIENT_ID || c.exp * 1000 < Date.now() || !c.email || !c.email_verified) return fail('google')
+    if (!issOk || c.aud !== e.GOOGLE_CLIENT_ID || c.exp * 1000 < Date.now() || !c.email || !c.email_verified) {
+      console.error('Google ID token rejected', { iss: c.iss, audOk: c.aud === e.GOOGLE_CLIENT_ID, exp: c.exp, verified: c.email_verified })
+      return fail('google')
+    }
 
     const email = c.email.toLowerCase()
     const name = (c.name || email.split('@')[0]).slice(0, 120)
