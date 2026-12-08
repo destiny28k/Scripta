@@ -447,7 +447,7 @@ export function AdminDashboard() {
         </nav>
         <div className="sidebar-profile">
           <button className={`sidebar-profile-card ${tab === 'Profile' ? 'is-active' : ''}`} onClick={() => go('Profile')} aria-label="Open profile">
-            <span className="profile-avatar">{initials(profile.name)}</span>
+            {me.avatarUrl ? <img className="profile-avatar" src={me.avatarUrl} alt="" referrerPolicy="no-referrer" /> : <span className="profile-avatar">{initials(profile.name)}</span>}
             <span className="profile-copy"><strong>{profile.name}</strong><small>{profile.email}</small></span>
           </button>
           <button className="sidebar-logout" onClick={handleLogout}><LogOut aria-hidden="true" /> Log out</button>
@@ -459,7 +459,7 @@ export function AdminDashboard() {
         <header className="admin-topbar">
           <button type="button" className="mobile-menu-button icon-button" onClick={() => setNavOpen(!navOpen)} aria-expanded={navOpen} aria-controls="admin-sidebar" aria-label="Open navigation"><Menu aria-hidden="true" /></button>
           <div className="breadcrumb"><span>{me.orgName}</span><span className="breadcrumb-separator">/</span><strong>{tab}</strong></div>
-          <button className="topbar-profile" onClick={() => go('Profile')} aria-label="Open profile" title={profile.name}>{initials(profile.name)}</button>
+          <button className="topbar-profile" onClick={() => go('Profile')} aria-label="Open profile" title={profile.name}>{me.avatarUrl ? <img src={me.avatarUrl} alt="" referrerPolicy="no-referrer" /> : initials(profile.name)}</button>
         </header>
 
         <main className="dashboard-content">

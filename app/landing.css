@@ -94,3 +94,6 @@ img.profile-big-avatar { object-fit: cover; }
   .signin-panel { gap: 36px; padding: 28px 22px 36px; min-height: 100svh; }
   .signin-stage { display: none; }
 }
+img.profile-avatar { object-fit: cover; }
+.topbar-profile:has(img) { padding: 0; overflow: hidden; }
+.topbar-profile img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
