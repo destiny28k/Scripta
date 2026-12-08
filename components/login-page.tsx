@@ -4,13 +4,19 @@ import { useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { PRODUCT_NAME, VENDOR_NAME } from '@/lib/letterhead-data'
 import { useMe } from '@/lib/store'
-import { BrandMark } from '@/components/letterhead-ui'
+import { Letterhead } from '@/components/letterhead-designs'
 
 const ERRORS: Record<string, string> = {
-  cancelled: 'Google sign-in was cancelled. Please try again.',
-  expired: 'Your sign-in session expired. Please try again.',
-  google: 'We couldn’t verify your Google account. Please try again.',
-  not_configured: 'Google sign-in isn’t set up yet. Please contact support.',
+  cancelled: 'Sign-in was cancelled. You can try again whenever you’re ready.',
+  expired: 'That sign-in link expired. Please try again.',
+  google: 'We couldn’t complete sign-in with Google. Please try again.',
+  not_configured: 'Google sign-in isn’t available right now. Please contact support.',
+}
+
+const sample = {
+  doctor: 'Dr. Rahul Iyer', degree: 'MBBS, MS (Ortho)', specialization: 'Orthopaedics', registration: 'MH-2011-04412',
+  clinic: 'Iyer Bone & Joint Care', address: '4th Floor, Lotus Plaza, Linking Road', city: 'Mumbai', state: 'Maharashtra', pin: '400050',
+  phone: '+91 98200 11223', timings: 'Mon–Sat · 11 AM – 2 PM, 6 – 9 PM',
 }
 
 function GoogleMark() {
@@ -35,18 +41,43 @@ export function LoginPage() {
   }, [ready, me, router])
 
   return (
-    <main className="login-page">
-      <section className="login-card">
-        <a className="login-brand" href="/"><BrandMark /></a>
-        <h1>Sign in</h1>
-        <p className="login-sub">Use your Google account to open your {PRODUCT_NAME} workspace. New here? Signing in creates one for you.</p>
-        {error && <p className="mr-error mr-submit-error" role="alert">{error}</p>}
-        <a className="google-button" href="/api/auth/google">
-          <GoogleMark />
-          <span>Continue with Google</span>
+    <main className="signin">
+      <section className="signin-panel">
+        <a className="hero-mark" href="/" aria-label={PRODUCT_NAME}>
+          <img src="/icon.svg" alt="" width={34} height={34} />
+          <span>{PRODUCT_NAME}</span>
         </a>
-        <p className="login-foot">{PRODUCT_NAME} by {VENDOR_NAME}</p>
+
+        <div className="signin-body">
+          <p className="hero-kicker">Workspace sign-in</p>
+          <h1>Welcome back.<span>Your field team is waiting.</span></h1>
+          <p className="signin-lede">Sign in to manage MR links, review doctor submissions and send approved letterheads to print.</p>
+
+          {error && (
+            <p className="signin-error" role="alert">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M10 5.5v5.5M10 13.6v.9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+              {error}
+            </p>
+          )}
+
+          <a className="hero-cta signin-cta" href="/api/auth/google">
+            <GoogleMark />
+            Continue with Google
+          </a>
+          <p className="signin-note">New to {PRODUCT_NAME}? Signing in creates your company workspace automatically. We only read your name, email and photo.</p>
+        </div>
+
+        <p className="hero-credit">
+          {PRODUCT_NAME} is made by <a href="https://www.tatvacreative.com/" target="_blank" rel="noopener"><strong>{VENDOR_NAME}</strong></a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+        </p>
       </section>
+
+      <aside className="signin-stage" aria-hidden="true">
+        <figure className="signin-sheet">
+          <div className="lh-frame"><Letterhead design="prestige" data={sample} /></div>
+          <figcaption><span>No. 04</span> Prestige</figcaption>
+        </figure>
+      </aside>
     </main>
   )
 }
