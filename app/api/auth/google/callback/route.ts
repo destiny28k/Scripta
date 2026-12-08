@@ -27,7 +27,7 @@ function decodeJwtPayload(jwt: string): GoogleClaims {
 export async function GET(req: Request) {
   const url = new URL(req.url)
   const origin = url.origin
-  const fail = (reason: string) => redirect(`${origin}/login?error=${reason}`, 302)
+  const fail = (reason: string) => redirect(`${origin}/?error=${reason}`, 302)
 
   const jar = await cookies()
   const saved = jar.get(OAUTH_COOKIE)?.value

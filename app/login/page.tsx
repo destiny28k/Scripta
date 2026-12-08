@@ -1,12 +1,6 @@
-import { Suspense } from 'react'
-import { LoginPage } from '@/components/login-page'
+import { redirect } from 'next/navigation'
 
-export const metadata = { title: 'Sign in | Prescripta' }
-
+// Sign-in happens straight from the landing page; keep old /login links working.
 export default function Login() {
-  return (
-    <Suspense>
-      <LoginPage />
-    </Suspense>
-  )
+  redirect('/')
 }

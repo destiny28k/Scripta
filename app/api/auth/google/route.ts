@@ -14,7 +14,7 @@ function b64url(bytes: ArrayBuffer | Uint8Array) {
 export async function GET(req: Request) {
   const { GOOGLE_CLIENT_ID } = (await env()) as CloudflareEnv & { GOOGLE_CLIENT_ID?: string }
   const origin = new URL(req.url).origin
-  if (!GOOGLE_CLIENT_ID) return redirect(`${origin}/login?error=not_configured`, 302)
+  if (!GOOGLE_CLIENT_ID) return redirect(`${origin}/?error=not_configured`, 302)
 
   const state = b64url(crypto.getRandomValues(new Uint8Array(24)))
   const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)))

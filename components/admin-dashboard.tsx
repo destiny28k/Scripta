@@ -419,11 +419,11 @@ export function AdminDashboard() {
   const pending = subs.filter((s) => s.status === 'New').length
 
   useEffect(() => {
-    if (meReady && !me) router.replace('/login')
+    if (meReady && !me) router.replace('/')
   }, [meReady, me, router])
 
   const go = (next: Tab) => { setTab(next); setNavOpen(false) }
-  const handleLogout = async () => { await logout().catch(() => {}); router.replace('/login') }
+  const handleLogout = async () => { await logout().catch(() => {}); router.replace('/') }
 
   if (!meReady || !me) return <div className="auth-loading">Loading…</div>
   const profile = me
