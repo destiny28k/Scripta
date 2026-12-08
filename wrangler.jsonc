@@ -12,6 +12,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
+  "vars": { "GOOGLE_CLIENT_ID": "621601710753-miblf776kv5t1j5si1bvchr7d7o9mmpn.apps.googleusercontent.com" },
   "d1_databases": [
     {
       "binding": "DB",
