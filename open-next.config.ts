@@ -1,3 +1,7 @@
 import { defineCloudflareConfig } from '@opennextjs/cloudflare'
 
-export default defineCloudflareConfig()
+const config = defineCloudflareConfig()
+
+// `pnpm run build` runs OpenNext, which runs this to build Next.js itself
+// (avoids recursion, since "build" now points at OpenNext).
+export default { ...config, buildCommand: 'pnpm run build:next' }
