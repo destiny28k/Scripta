@@ -13,8 +13,8 @@ const playfair = Playfair_Display({ subsets: ['latin'], weight: ['600', '700'], 
 const montserrat = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-montserrat', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Scripta — Doctor letterheads from your field team',
-  description: 'Scripta lets pharma companies collect doctor details through MR links and preview professional letterheads instantly. By Tatva Creatives.',
+  title: 'Prescripta — Doctor letterheads from your field team',
+  description: 'Prescripta lets pharma companies collect doctor details through MR links and preview professional letterheads instantly. By Tatva Creative.',
   generator: 'v0.app',
   icons: { icon: '/icon.svg', apple: '/icon.svg' },
 }

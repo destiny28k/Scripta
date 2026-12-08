@@ -1,4 +1,4 @@
-/* ===== Scripta landing — single editorial hero ===== */
+/* ===== Prescripta landing — single editorial hero ===== */
 .hero {
   --paper: #f3efe6; --ink: #1a1712; --soft: #6f675b; --rule: #d9d1c1; --accent: #8a5a2b;
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

@@ -1,6 +1,6 @@
 'use client'
 
-// Client data layer: talks to the Scripta API (Cloudflare Workers + D1 + R2).
+// Client data layer: talks to the Prescripta API (Cloudflare Workers + D1 + R2).
 import { useCallback, useEffect, useState } from 'react'
 import type { DoctorSubmission, MedicalRep, SubmissionStatus } from '@/lib/letterhead-data'
 

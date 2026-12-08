@@ -10,9 +10,9 @@ export default function Home() {
   return (
     <main className="hero">
       <div className="hero-copy">
-        <a className="hero-mark" href="/" aria-label="Scripta">
+        <a className="hero-mark" href="/" aria-label="Prescripta">
           <img src="/icon.svg" alt="" width={30} height={30} />
-          <span>Scripta</span>
+          <span>Prescripta</span>
         </a>
 
         <div className="hero-body">
@@ -36,7 +36,7 @@ export default function Home() {
           </a>
         </div>
 
-        <p className="hero-credit">Scripta is made by <strong>Tatva Creatives</strong> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+        <p className="hero-credit">Prescripta is made by <a href="https://www.tatvacreative.com/" target="_blank" rel="noopener"><strong>Tatva Creative</strong></a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
       </div>
 
       <div className="hero-stage" aria-hidden="true">

@@ -18,9 +18,9 @@ export function Toast({ message, onDone }: { message: string; onDone: () => void
   return <div className="toast" role="status"><CheckCircle2 aria-hidden="true" />{message}</div>
 }
 
-export const PRODUCT_NAME = 'Scripta'
+export const PRODUCT_NAME = 'Prescripta'
 
-export function BrandMark({ sub = 'by Tatva Creatives' }: { sub?: string }) {
+export function BrandMark({ sub = 'by Tatva Creative' }: { sub?: string }) {
   return (
     <span className="brand-lockup">
       <img className="brand-logo" src="/icon.svg" alt="" width={34} height={34} />

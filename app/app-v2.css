@@ -56,7 +56,7 @@
   .detail-list div { grid-template-columns: 110px 1fr; }
 }
 
-/* Brand v3 — Scripta */
+/* Brand v3 — Prescripta */
 .brand-logo { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 9px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 .brand-copy-v3 { letter-spacing: 0; gap: 3px; }
 .brand-copy-v3 strong { font-family: var(--font-playfair), Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: .01em; }
