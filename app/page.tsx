@@ -36,7 +36,7 @@ export default function Home() {
           </a>
         </div>
 
-        <p className="hero-credit">Scripta is made by <strong>Tatva Creatives</strong></p>
+        <p className="hero-credit">Scripta is made by <strong>Tatva Creatives</strong> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
       </div>
 
       <div className="hero-stage" aria-hidden="true">
