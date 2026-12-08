@@ -26,7 +26,7 @@ import {
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type DoctorSubmission, type MedicalRep, type SubmissionStatus } from '@/lib/letterhead-data'
-import { changePassword, createRep, formatDate, initials, logout, setSubmissionStatus, todayIso, updateProfile, updateRep, useMe, useReps, useSubmissions, type Me } from '@/lib/store'
+import { createRep, formatDate, initials, logout, setSubmissionStatus, todayIso, updateProfile, updateRep, useMe, useReps, useSubmissions, type Me } from '@/lib/store'
 import { BrandMark, StatusBadge, Toast } from '@/components/letterhead-ui'
 import { DESIGNS, Letterhead } from '@/components/letterhead-designs'
 
@@ -339,7 +339,6 @@ function ProfileTab({ me, reps, subs, onLogout, notify }: {
   notify: (m: string) => void
 }) {
   const [editing, setEditing] = useState(false)
-  const [pwOpen, setPwOpen] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -347,21 +346,9 @@ function ProfileTab({ me, reps, subs, onLogout, notify }: {
     const v = new FormData(event.currentTarget)
     const get = (k: string) => String(v.get(k) ?? '').trim()
     setBusy(true)
-    const ok = await attempt(() => updateProfile({ name: get('name'), email: get('email'), phone: get('phone'), city: get('city'), orgName: get('orgName') }), notify, 'Profile updated')
+    const ok = await attempt(() => updateProfile({ name: get('name'), phone: get('phone'), city: get('city'), orgName: get('orgName') }), notify, 'Profile updated')
     setBusy(false)
     if (ok) setEditing(false)
-  }
-
-  const submitPassword = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = event.currentTarget
-    const v = new FormData(form)
-    const next = String(v.get('newPassword'))
-    if (next !== String(v.get('confirmPassword'))) return notify('New passwords don’t match.')
-    setBusy(true)
-    const ok = await attempt(() => changePassword(String(v.get('currentPassword')), next), notify, 'Password changed')
-    setBusy(false)
-    if (ok) { form.reset(); setPwOpen(false) }
   }
 
   const details: [string, string][] = [
@@ -372,7 +359,7 @@ function ProfileTab({ me, reps, subs, onLogout, notify }: {
   return (
     <div className="profile-layout">
       <section className="panel profile-hero">
-        <span className="profile-big-avatar">{initials(me.name)}</span>
+        {me.avatarUrl ? <img className="profile-big-avatar" src={me.avatarUrl} alt="" referrerPolicy="no-referrer" /> : <span className="profile-big-avatar">{initials(me.name)}</span>}
         <div className="profile-hero-copy">
           <h2>{me.name}</h2>
           <p>{me.role} · {me.orgName}</p>
@@ -393,7 +380,7 @@ function ProfileTab({ me, reps, subs, onLogout, notify }: {
         {editing ? (
           <form className="profile-form" onSubmit={submit}>
             <label className="portal-field"><span>Full name <em>*</em></span><input name="name" required defaultValue={me.name} /></label>
-            <label className="portal-field"><span>Email <em>*</em></span><input name="email" type="email" required defaultValue={me.email} /></label>
+            <label className="portal-field"><span>Email (from Google)</span><input name="email" type="email" disabled defaultValue={me.email} /></label>
             <label className="portal-field"><span>Phone</span><input name="phone" type="tel" defaultValue={me.phone} /></label>
             <label className="portal-field"><span>City</span><input name="city" defaultValue={me.city} /></label>
             <label className="portal-field"><span>Company name <em>*</em></span><input name="orgName" required defaultValue={me.orgName} /></label>
@@ -409,26 +396,12 @@ function ProfileTab({ me, reps, subs, onLogout, notify }: {
 
       <section className="panel simple-panel">
         <div className="table-heading">
-          <div><h2>Security</h2><p>Keep your account safe with a strong password.</p></div>
+          <div><h2>Sign-in</h2><p>Your account is secured by Google.</p></div>
         </div>
-        {pwOpen ? (
-          <form className="profile-form" onSubmit={submitPassword}>
-            <label className="portal-field"><span>Current password</span><input name="currentPassword" type="password" required autoComplete="current-password" /></label>
-            <span />
-            <label className="portal-field"><span>New password</span><input name="newPassword" type="password" required minLength={8} autoComplete="new-password" /></label>
-            <label className="portal-field"><span>Confirm new password</span><input name="confirmPassword" type="password" required minLength={8} autoComplete="new-password" /></label>
-            <div className="modal-actions profile-form-actions">
-              <button type="button" className="button button-secondary" onClick={() => setPwOpen(false)}>Cancel</button>
-              <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Saving…' : 'Update password'}</button>
-            </div>
-          </form>
-        ) : (
-          <div className="profile-security">
-            <span className="metric-icon metric-icon-slate"><KeyRound aria-hidden="true" /></span>
-            <div><strong>Password</strong><small>Use at least 8 characters.</small></div>
-            <button className="button button-secondary button-sm" onClick={() => setPwOpen(true)}>Change password</button>
-          </div>
-        )}
+        <div className="profile-security">
+          <span className="metric-icon metric-icon-slate"><KeyRound aria-hidden="true" /></span>
+          <div><strong>Google account</strong><small>{me.email}</small></div>
+        </div>
       </section>
     </div>
   )

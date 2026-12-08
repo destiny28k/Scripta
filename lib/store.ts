@@ -62,30 +62,19 @@ export type Me = {
   phone: string
   city: string
   role: string
+  avatarUrl: string
   sessionCreatedAt: string
 }
 
 export const useMe = () => useApi<Me | null>('/api/me', (d) => d.user as Me, null)
 
-export async function login(email: string, password: string) {
-  await send('/api/auth/login', 'POST', { email, password })
-}
-
-export async function signup(input: { orgName: string; name: string; email: string; password: string }) {
-  await send('/api/auth/signup', 'POST', input)
-}
-
 export async function logout() {
   await send('/api/auth/logout', 'POST')
 }
 
-export async function updateProfile(input: { name: string; email: string; phone: string; city: string; orgName?: string }) {
+export async function updateProfile(input: { name: string; phone: string; city: string; orgName?: string }) {
   await send('/api/me', 'PATCH', input)
   changed()
-}
-
-export async function changePassword(currentPassword: string, newPassword: string) {
-  await send('/api/me', 'PATCH', { currentPassword, newPassword })
 }
 
 /* ---------- Medical reps ---------- */

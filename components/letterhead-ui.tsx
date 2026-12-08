@@ -20,7 +20,7 @@ export function Toast({ message, onDone }: { message: string; onDone: () => void
 
 export const PRODUCT_NAME = 'Scripta'
 
-export function BrandMark({ sub = 'by Tatva Concepts' }: { sub?: string }) {
+export function BrandMark({ sub = 'by Tatva Creatives' }: { sub?: string }) {
   return (
     <span className="brand-lockup">
       <img className="brand-logo" src="/icon.svg" alt="" width={34} height={34} />

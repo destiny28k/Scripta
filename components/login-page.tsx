@@ -1,83 +1,50 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
-import { useRouter } from 'next/navigation'
-import { ArrowRight, Eye, EyeOff, LogIn } from 'lucide-react'
+import { useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { PRODUCT_NAME, VENDOR_NAME } from '@/lib/letterhead-data'
-import { login, signup, useMe } from '@/lib/store'
+import { useMe } from '@/lib/store'
 import { BrandMark } from '@/components/letterhead-ui'
 
-export function LoginPage({ initialMode = 'login' }: { initialMode?: 'login' | 'signup' }) {
+const ERRORS: Record<string, string> = {
+  cancelled: 'Google sign-in was cancelled. Please try again.',
+  expired: 'Your sign-in session expired. Please try again.',
+  google: 'We couldn’t verify your Google account. Please try again.',
+  not_configured: 'Google sign-in isn’t set up yet. Please contact support.',
+}
+
+function GoogleMark() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" width="20" height="20">
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+      <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+    </svg>
+  )
+}
+
+export function LoginPage() {
   const router = useRouter()
+  const params = useSearchParams()
   const [me, ready] = useMe()
-  const [mode, setMode] = useState(initialMode)
-  const [showPassword, setShowPassword] = useState(false)
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-  const isSignup = mode === 'signup'
+  const error = ERRORS[params.get('error') ?? '']
 
   useEffect(() => {
     if (ready && me) router.replace('/dashboard')
   }, [ready, me, router])
 
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const v = new FormData(event.currentTarget)
-    const get = (k: string) => String(v.get(k) ?? '').trim()
-    setBusy(true)
-    setError('')
-    try {
-      if (isSignup) await signup({ orgName: get('orgName'), name: get('name'), email: get('email'), password: String(v.get('password')) })
-      else await login(get('email'), String(v.get('password')))
-      router.replace('/dashboard')
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong.')
-      setBusy(false)
-    }
-  }
-
   return (
     <main className="login-page">
       <section className="login-card">
         <a className="login-brand" href="/"><BrandMark /></a>
-        <h1>{isSignup ? 'Create your workspace' : 'Welcome back'}</h1>
-        <p className="login-sub">{isSignup ? 'Start collecting doctor details from your MRs in minutes.' : `Sign in to manage MR links and doctor submissions.`}</p>
-        <form onSubmit={submit} className="login-form">
-          {isSignup && (
-            <>
-              <label className="mr-field">
-                <span className="mr-label">Company name</span>
-                <span className="mr-input-plain"><input name="orgName" required autoComplete="organization" placeholder="e.g. Asterion Pharma" /></span>
-              </label>
-              <label className="mr-field">
-                <span className="mr-label">Your name</span>
-                <span className="mr-input-plain"><input name="name" required autoComplete="name" placeholder="Full name" /></span>
-              </label>
-            </>
-          )}
-          <label className="mr-field">
-            <span className="mr-label">Work email</span>
-            <span className="mr-input-plain"><input name="email" type="email" required autoComplete="email" placeholder="you@company.com" /></span>
-          </label>
-          <label className="mr-field">
-            <span className="mr-label">Password</span>
-            <span className="mr-input-group">
-              <input name="password" type={showPassword ? 'text' : 'password'} required minLength={isSignup ? 8 : undefined} autoComplete={isSignup ? 'new-password' : 'current-password'} placeholder={isSignup ? 'At least 8 characters' : '••••••••'} />
-              <button type="button" className="login-eye" onClick={() => setShowPassword((s) => !s)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
-                {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-              </button>
-            </span>
-          </label>
-          {error && <small className="mr-error" role="alert">{error}</small>}
-          <button className="mr-primary" type="submit" disabled={busy}>
-            {isSignup ? <>Create workspace <ArrowRight aria-hidden="true" /></> : <><LogIn aria-hidden="true" /> {busy ? 'Signing in…' : 'Sign in'}</>}
-          </button>
-        </form>
-        <p className="login-switch">
-          {isSignup ? 'Already have an account?' : `New to ${PRODUCT_NAME}?`}{' '}
-          <button type="button" onClick={() => { setMode(isSignup ? 'login' : 'signup'); setError('') }}>{isSignup ? 'Sign in' : 'Create a free workspace'}</button>
-        </p>
+        <h1>Sign in</h1>
+        <p className="login-sub">Use your Google account to open your {PRODUCT_NAME} workspace. New here? Signing in creates one for you.</p>
+        {error && <p className="mr-error mr-submit-error" role="alert">{error}</p>}
+        <a className="google-button" href="/api/auth/google">
+          <GoogleMark />
+          <span>Continue with Google</span>
+        </a>
         <p className="login-foot">{PRODUCT_NAME} by {VENDOR_NAME}</p>
       </section>
     </main>

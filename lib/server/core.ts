@@ -102,6 +102,7 @@ export type AuthUser = {
   phone: string
   city: string
   role: string
+  avatarUrl: string
   sessionCreatedAt: string
 }
 
@@ -128,7 +129,7 @@ export async function currentUser(): Promise<AuthUser | null> {
   if (!raw) return null
   const row = await (await db())
     .prepare(
-      `SELECT u.id, u.org_id, o.name AS org_name, u.name, u.email, u.phone, u.city, u.role, s.created_at AS session_created_at
+      `SELECT u.id, u.org_id, o.name AS org_name, u.name, u.email, u.phone, u.city, u.role, u.avatar_url, s.created_at AS session_created_at
        FROM sessions s JOIN users u ON u.id = s.user_id JOIN orgs o ON o.id = u.org_id
        WHERE s.id = ? AND s.expires_at > ?`,
     )
@@ -137,7 +138,7 @@ export async function currentUser(): Promise<AuthUser | null> {
   if (!row) return null
   return {
     id: row.id, orgId: row.org_id, orgName: row.org_name, name: row.name, email: row.email,
-    phone: row.phone, city: row.city, role: row.role, sessionCreatedAt: row.session_created_at,
+    phone: row.phone, city: row.city, role: row.role, avatarUrl: row.avatar_url, sessionCreatedAt: row.session_created_at,
   }
 }
 

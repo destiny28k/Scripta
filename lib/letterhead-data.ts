@@ -1,5 +1,5 @@
 export const PRODUCT_NAME = 'Scripta'
-export const VENDOR_NAME = 'Tatva Concepts'
+export const VENDOR_NAME = 'Tatva Creatives'
 
 export type SubmissionStatus = 'New' | 'Reviewed'
 

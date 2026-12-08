@@ -1,7 +1,6 @@
-import { LoginPage } from '@/components/login-page'
+import { redirect } from 'next/navigation'
 
-export const metadata = { title: 'Create your workspace | Scripta' }
-
+// Accounts are created on first Google sign-in.
 export default function Signup() {
-  return <LoginPage initialMode="signup" />
+  redirect('/login')
 }

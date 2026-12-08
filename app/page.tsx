@@ -1,122 +1,52 @@
-import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Link2, Palette, ShieldCheck, Smartphone, Stethoscope, Users } from 'lucide-react'
 import { Letterhead } from '@/components/letterhead-designs'
-import { BrandMark } from '@/components/letterhead-ui'
 
 const sample = {
-  doctor: 'Dr. Ananya Mehta', degree: 'MBBS, MD', specialization: 'Cardiology', registration: 'KA-2014-00871',
+  doctor: 'Dr. Ananya Mehta', degree: 'MBBS, MD (Medicine)', specialization: 'Cardiology', registration: 'KA-2014-00871',
   clinic: 'Sunrise Heart Clinic', address: '12, MG Road', city: 'Bengaluru', state: 'Karnataka', pin: '560001',
   phone: '+91 98765 43210', timings: 'Mon–Sat · 10 AM – 1 PM, 6 – 9 PM',
 }
 
-const features = [
-  { icon: Link2, title: 'One link per MR', text: 'Create a personal link for every medical representative and share it on WhatsApp in one tap.' },
-  { icon: Palette, title: 'Live letterhead preview', text: 'Four elegant designs fill in as the MR types — the doctor sees their letterhead before you print.' },
-  { icon: Smartphone, title: 'Built for the field', text: 'A fast, mobile-first form that works on any phone, with camera upload for the current letterhead.' },
-  { icon: Users, title: 'One clean dashboard', text: 'Every submission lands in your dashboard — search, filter, review and export to Excel.' },
-  { icon: ShieldCheck, title: 'Secure by default', text: 'Private workspaces per company, encrypted connections and links you can disable any time.' },
-  { icon: Stethoscope, title: 'Made for pharma', text: 'Captures qualification, specialization, registration number and clinic details doctors expect.' },
-]
-
-const steps = [
-  ['Add your MRs', 'Create your workspace and add your field team. Each MR gets a personal link.'],
-  ['MR visits the doctor', 'The MR fills the doctor’s details and picks a letterhead design together with the doctor.'],
-  ['You review & print', 'Submissions appear instantly in your dashboard, ready to review, export and print.'],
-]
-
 export default function Home() {
   return (
-    <div className="lp">
-      <header className="lp-nav">
-        <div className="lp-wrap lp-nav-inner">
-          <Link href="/" aria-label="Scripta home"><BrandMark /></Link>
-          <nav>
-            <a href="#features">Features</a>
-            <a href="#how">How it works</a>
-            <Link href="/login">Sign in</Link>
-            <Link className="lp-btn lp-btn-sm" href="/signup">Get started</Link>
-          </nav>
+    <main className="hero">
+      <div className="hero-copy">
+        <a className="hero-mark" href="/" aria-label="Scripta">
+          <img src="/icon.svg" alt="" width={30} height={30} />
+          <span>Scripta</span>
+        </a>
+
+        <div className="hero-body">
+          <p className="hero-kicker">Letterheads for pharma field teams</p>
+          <h1>
+            The doctor sees their letterhead
+            <span> before it goes to print.</span>
+          </h1>
+          <p className="hero-lede">
+            Your medical representative opens one link at the clinic, fills in the doctor’s details,
+            and the doctor picks a design on the spot. Every request reaches your team ready to print.
+          </p>
+          <a className="hero-cta" href="/login">
+            <svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18">
+              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+              <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+            </svg>
+            Sign in with Google
+          </a>
         </div>
-      </header>
 
-      <main>
-        <section className="lp-hero">
-          <div className="lp-wrap lp-hero-grid">
-            <div>
-              <span className="lp-eyebrow">For pharma companies & their field teams</span>
-              <h1>Doctor letterheads, <em>collected in the field.</em></h1>
-              <p className="lp-lead">Scripta gives every medical representative a personal link. They capture the doctor’s details on their phone, the doctor picks a beautiful letterhead on the spot, and everything lands in your dashboard — ready to print.</p>
-              <div className="lp-cta">
-                <Link className="lp-btn" href="/signup">Create free workspace <ArrowRight aria-hidden="true" /></Link>
-                <a className="lp-btn lp-btn-ghost" href="#how">See how it works</a>
-              </div>
-              <ul className="lp-checks">
-                <li><CheckCircle2 aria-hidden="true" /> No app install for MRs</li>
-                <li><CheckCircle2 aria-hidden="true" /> Live letterhead preview</li>
-                <li><CheckCircle2 aria-hidden="true" /> Export to Excel</li>
-              </ul>
-            </div>
-            <div className="lp-hero-art" aria-hidden="true">
-              <div className="lp-sheet lp-sheet-back"><div className="lh-frame"><Letterhead design="prestige" data={sample} /></div></div>
-              <div className="lp-sheet lp-sheet-front"><div className="lh-frame"><Letterhead design="heritage" data={sample} /></div></div>
-            </div>
-          </div>
-        </section>
+        <p className="hero-credit">Scripta is made by <strong>Tatva Creatives</strong></p>
+      </div>
 
-        <section className="lp-section" id="features">
-          <div className="lp-wrap">
-            <h2 className="lp-h2">Everything your letterhead program needs</h2>
-            <p className="lp-sub">Replace paper forms, WhatsApp photos and spreadsheets with one simple flow.</p>
-            <div className="lp-features">
-              {features.map((f) => (
-                <article key={f.title} className="lp-feature">
-                  <span className="lp-feature-icon"><f.icon aria-hidden="true" /></span>
-                  <h3>{f.title}</h3>
-                  <p>{f.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="lp-section lp-designs">
-          <div className="lp-wrap">
-            <h2 className="lp-h2">Letterheads doctors are proud of</h2>
-            <p className="lp-sub">Four professionally designed templates, filled with the doctor’s real details as the MR types.</p>
-            <div className="lp-design-row">
-              {(['heritage', 'executive', 'clarity', 'prestige'] as const).map((d) => (
-                <div key={d} className="lp-design-card"><div className="lh-frame"><Letterhead design={d} data={sample} /></div><span>{d}</span></div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="lp-section" id="how">
-          <div className="lp-wrap">
-            <h2 className="lp-h2">How it works</h2>
-            <ol className="lp-steps">
-              {steps.map(([t, d], i) => (
-                <li key={t}><span>{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="lp-final">
-          <div className="lp-wrap">
-            <h2>Ready to modernise your letterhead program?</h2>
-            <p>Set up your workspace and send your first MR link in under five minutes.</p>
-            <Link className="lp-btn lp-btn-light" href="/signup">Get started free <ArrowRight aria-hidden="true" /></Link>
-          </div>
-        </section>
-      </main>
-
-      <footer className="lp-footer">
-        <div className="lp-wrap lp-footer-inner">
-          <BrandMark />
-          <span>© {new Date().getFullYear()} Scripta by Tatva Concepts. All rights reserved.</span>
-        </div>
-      </footer>
-    </div>
+      <div className="hero-stage" aria-hidden="true">
+        <div className="hero-sheet hero-sheet-3"><div className="lh-frame"><Letterhead design="clarity" data={sample} /></div></div>
+        <div className="hero-sheet hero-sheet-2"><div className="lh-frame"><Letterhead design="executive" data={sample} /></div></div>
+        <figure className="hero-sheet hero-sheet-1">
+          <div className="lh-frame"><Letterhead design="heritage" data={sample} /></div>
+          <figcaption><span>No. 01</span> Heritage</figcaption>
+        </figure>
+      </div>
+    </main>
   )
 }

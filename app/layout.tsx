@@ -14,7 +14,7 @@ const montserrat = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600'
 
 export const metadata: Metadata = {
   title: 'Scripta — Doctor letterheads from your field team',
-  description: 'Scripta lets pharma companies collect doctor details through MR links and preview professional letterheads instantly. By Tatva Concepts.',
+  description: 'Scripta lets pharma companies collect doctor details through MR links and preview professional letterheads instantly. By Tatva Creatives.',
   generator: 'v0.app',
   icons: { icon: '/icon.svg', apple: '/icon.svg' },
 }
