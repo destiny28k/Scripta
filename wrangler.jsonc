@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "scripta",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Temporary *.workers.dev URL until a custom domain is connected.
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "scripta-db",
+      "database_id": "e160a040-a6d3-4315-952a-5c55b345c2eb",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // R2 photo storage: enable R2 in the Cloudflare dashboard, then add back:
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "scripta-files" }]
+}
