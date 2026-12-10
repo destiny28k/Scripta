@@ -79,7 +79,7 @@ export function MRPortal({ token }: { token: string }) {
   const [showPreview, setShowPreview] = useState<null | { product: Product; page: FilePageId }>(null)
   const [files, setFiles] = useState(0)
   const [draft, setDraft] = useState<LetterheadData>({})
-  const [lastSubmitted, setLastSubmitted] = useState<{ design: DesignId; data: LetterheadData } | null>(null)
+  const [lastSubmitted, setLastSubmitted] = useState<{ design: DesignId; data: LetterheadData; pads: number; files: number } | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const clearToast = useCallback(() => setToast(''), [])
 
@@ -134,7 +134,8 @@ export function MRPortal({ token }: { token: string }) {
       form.reset()
       removeFile()
       setPads(4)
-      setLastSubmitted({ design, data: draft })
+      setFiles(0)
+      setLastSubmitted({ design, data: draft, pads, files })
       setDraft({})
       setJustSubmitted(res.doctor)
       setToast('Submitted successfully')
@@ -155,7 +156,20 @@ export function MRPortal({ token }: { token: string }) {
           {lastSubmitted && (
             <div className="mr-submitted-preview">
               <div className="lh-frame"><Letterhead design={lastSubmitted.design} data={lastSubmitted.data} /></div>
-              <small>{DESIGNS.find((d) => d.id === lastSubmitted.design)?.name} design</small>
+              <small>{DESIGNS.find((d) => d.id === lastSubmitted.design)?.name} letterhead · {lastSubmitted.pads} pad{lastSubmitted.pads > 1 ? 's' : ''} ({lastSubmitted.pads * 100} sheets)</small>
+            </div>
+          )}
+          {lastSubmitted && lastSubmitted.files > 0 && (
+            <div className="mr-submitted-file">
+              <div className="mr-submitted-file-pages">
+                {FILE_PAGES.map((pg) => (
+                  <figure key={pg.id}>
+                    <div className="lh-frame"><PatientFile design={lastSubmitted.design} page={pg.id} data={lastSubmitted.data} /></div>
+                    <figcaption>{pg.name}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <small>Patient file · {lastSubmitted.files} copies</small>
             </div>
           )}
           <button className="mr-primary" onClick={() => setJustSubmitted('')}><Plus aria-hidden="true" /> Add another doctor</button>

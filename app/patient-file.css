@@ -102,3 +102,10 @@
 .drawer-file-pages figure { margin: 0; }
 .drawer-file-pages figcaption { margin-top: 6px; text-align: center; font-size: 11.5px; color: #6b7a8f; }
 .drawer-file-pages p { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 13px; color: #6b7a8f; }
+
+/* MR success screen: patient file pages */
+.mr-submitted-file { width: 100%; max-width: 420px; margin: 2px auto 12px; padding-top: 14px; border-top: 1px solid var(--mr-line, #e3e8ef); }
+.mr-submitted-file-pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mr-submitted-file figure { margin: 0; }
+.mr-submitted-file figcaption { margin-top: 6px; font-size: 11px; color: var(--mr-muted, #6b7a8f); }
+.mr-submitted-file > small { display: block; margin-top: 10px; color: var(--mr-muted, #6b7a8f); font-size: 12px; }
