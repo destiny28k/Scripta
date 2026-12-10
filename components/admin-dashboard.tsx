@@ -253,13 +253,14 @@ function SubmissionsTab({ subs, reps, notify }: { subs: DoctorSubmission[]; reps
       </div>
       <div className="table-scroll">
         <table className="data-table submissions-table">
-          <thead><tr><th>Doctor</th><th>Specialization</th><th>Clinic</th><th>Location</th><th>MR</th><th>Submitted</th><th>Status</th></tr></thead>
+          <thead><tr><th>Doctor</th><th>Specialization</th><th>Clinic</th><th>Order</th><th>Location</th><th>MR</th><th>Submitted</th><th>Status</th></tr></thead>
           <tbody>
             {rows.map((s) => (
               <tr key={s.id} className="clickable-row" onClick={() => setOpenId(s.id)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpenId(s.id)}>
                 <td><div className="doctor-cell"><span className="doctor-avatar">{initials(s.doctor)}</span><span><strong>{s.doctor}</strong><small>{s.id} · {s.degree}</small></span></div></td>
                 <td>{s.specialization}</td>
                 <td>{s.clinic}</td>
+                <td><span className="cell-primary">{s.pads} pad{s.pads > 1 ? 's' : ''}</span><small className={`cell-secondary ${s.filesQty ? 'has-files' : ''}`}>{s.filesQty ? `+ ${s.filesQty} patient files` : 'Letterhead only'}</small></td>
                 <td><span className="cell-primary">{s.city}</span><small className="cell-secondary">{s.state}</small></td>
                 <td>{s.mrName}</td>
                 <td className="date-cell">{formatDate(s.date)}</td>
@@ -301,14 +302,19 @@ function SubmissionDrawer({ sub, onClose, onStatus }: { sub: DoctorSubmission; o
           <div className="lh-frame"><Letterhead design={sub.design} data={sub} /></div>
           <p>Letterhead preview as chosen by {sub.mrName}</p>
         </div>
-        {!!sub.filesQty && (
-          <div className="drawer-file-pages">
-            {FILE_PAGES.map((pg) => (
-              <figure key={pg.id}><div className="lh-frame"><PatientFile design={sub.design} page={pg.id} data={sub} /></div><figcaption>{pg.name}</figcaption></figure>
-            ))}
-            <p>Patient file · {sub.filesQty} copies</p>
+        <div className="drawer-file">
+          <div className="drawer-file-head">
+            <strong>Patient file</strong>
+            <span className={sub.filesQty ? 'drawer-file-qty' : 'drawer-file-none'}>{sub.filesQty ? `${sub.filesQty} copies` : 'Not ordered'}</span>
           </div>
-        )}
+          {sub.filesQty ? (
+            <div className="drawer-file-pages">
+              {FILE_PAGES.map((pg) => (
+                <figure key={pg.id}><div className="lh-frame"><PatientFile design={sub.design} page={pg.id} data={sub} /></div><figcaption>{pg.name}</figcaption></figure>
+              ))}
+            </div>
+          ) : <p className="drawer-file-empty">The MR ordered letterheads only for this doctor.</p>}
+        </div>
         <dl className="detail-list">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {sub.fileUrl && <a className="button button-secondary" href={sub.fileUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" /> View uploaded letterhead</a>}
         <div className="drawer-actions">
