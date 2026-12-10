@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent, ReactNode } from 'react'
-import { Building2, Camera, CheckCircle2, ChevronLeft, ChevronRight, Eye, FileText, Link2Off, Palette, Plus, ShieldCheck, Stethoscope, X } from 'lucide-react'
+import { Building2, Camera, CheckCircle2, ChevronLeft, ChevronRight, Eye, FileText, FolderOpen, Link2Off, Palette, Plus, ShieldCheck, Stethoscope, X } from 'lucide-react'
 import { DESIGNS, Letterhead, type DesignId, type LetterheadData } from '@/components/letterhead-designs'
+import { FILE_PAGES, PatientFile, type FilePageId } from '@/components/patient-file'
 import { PRODUCT_NAME, VENDOR_NAME, degrees, indianStates, specialties, type DoctorSubmission } from '@/lib/letterhead-data'
 import { formatDate, initials, submitDoctor, todayIso, usePublicLink } from '@/lib/store'
 import { BrandMark, Toast } from '@/components/letterhead-ui'
@@ -75,7 +76,8 @@ export function MRPortal({ token }: { token: string }) {
   const [toast, setToast] = useState('')
   const [pads, setPads] = useState(4)
   const [design, setDesign] = useState<DesignId>('heritage')
-  const [showPreview, setShowPreview] = useState(false)
+  const [showPreview, setShowPreview] = useState<null | { product: Product; page: FilePageId }>(null)
+  const [files, setFiles] = useState(0)
   const [draft, setDraft] = useState<LetterheadData>({})
   const [lastSubmitted, setLastSubmitted] = useState<{ design: DesignId; data: LetterheadData } | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
@@ -123,6 +125,7 @@ export function MRPortal({ token }: { token: string }) {
     const body = new FormData(form)
     body.set('design', design)
     body.set('pads', String(pads))
+    body.set('files', String(files))
     if (file) body.set('letterhead', file)
     setBusy(true)
     setSubmitError('')
@@ -205,7 +208,7 @@ export function MRPortal({ token }: { token: string }) {
             </div>
             <div className="mr-design-caption">
               <span><strong>{DESIGNS.find((d) => d.id === design)?.name}</strong> · {DESIGNS.find((d) => d.id === design)?.note}</span>
-              <button type="button" className="mr-preview-link" onClick={() => setShowPreview(true)}><Eye aria-hidden="true" /> Full preview</button>
+              <button type="button" className="mr-preview-link" onClick={() => setShowPreview({ product: 'letterhead', page: 'front' })}><Eye aria-hidden="true" /> Full preview</button>
             </div>
             <div className="mr-design-options" role="radiogroup" aria-label="Letterhead design">
               {DESIGNS.map((d) => (
@@ -216,6 +219,21 @@ export function MRPortal({ token }: { token: string }) {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="mr-section">
+          <header className="mr-section-head">
+            <span className="mr-section-icon"><FolderOpen aria-hidden="true" /></span>
+            <div><h2>Patient file</h2><p>Matches the {DESIGNS.find((d) => d.id === design)?.name} letterhead · tap a page to see it large</p></div>
+          </header>
+          <div className="mr-file-pages">
+            {FILE_PAGES.map((pg) => (
+              <button key={pg.id} type="button" className="mr-file-page" onClick={() => setShowPreview({ product: 'file', page: pg.id })}>
+                <div className="lh-frame"><PatientFile design={design} page={pg.id} data={draft} /></div>
+                <span>{pg.name}</span>
+              </button>
+            ))}
           </div>
         </section>
 
@@ -246,6 +264,15 @@ export function MRPortal({ token }: { token: string }) {
             </div>
             <small className="mr-hint">100 sheets per pad · {pads * 100} sheets total</small>
           </div>
+          <div className="mr-field">
+            <span className="mr-label">Patient files<small>Optional</small></span>
+            <div className="mr-stepper">
+              <button type="button" onClick={() => setFiles((n) => Math.max(0, n - 50))} aria-label="Fewer files">−</button>
+              <input type="number" inputMode="numeric" min={0} max={5000} step={50} value={files} onChange={(e) => setFiles(Math.min(5000, Math.max(0, Math.round(Number(e.target.value) || 0))))} aria-label="Number of patient files" />
+              <button type="button" onClick={() => setFiles((n) => Math.min(5000, n + 50))} aria-label="More files">+</button>
+            </div>
+            <small className="mr-hint">{files ? `${files} files in the ${DESIGNS.find((d) => d.id === design)?.name} design` : 'Leave at 0 if the doctor only needs letterheads'}</small>
+          </div>
           <label className="mr-field mr-field-wide">
             <span className="mr-label">Notes for the design team<small>Optional</small></span>
             <textarea name="instructions" rows={3} placeholder="Anything to keep or change on the letterhead" />
@@ -256,20 +283,24 @@ export function MRPortal({ token }: { token: string }) {
         <div className="mr-submit-bar">
           <span className="mr-submit-note"><ShieldCheck aria-hidden="true" /> Shared only with {orgName}</span>
           <div className="mr-submit-actions">
-            <button className="mr-secondary" type="button" onClick={() => setShowPreview(true)}><Eye aria-hidden="true" /> Preview</button>
+            <button className="mr-secondary" type="button" onClick={() => setShowPreview({ product: 'letterhead', page: 'front' })}><Eye aria-hidden="true" /> Preview</button>
             <button className="mr-primary" type="submit" disabled={busy}>{busy ? 'Submitting…' : 'Submit doctor details'}</button>
           </div>
         </div>
       </form>
 
-      {showPreview && <PreviewModal data={draft} design={design} pads={pads} onDesign={setDesign} onClose={() => setShowPreview(false)} />}
+      {showPreview && <PreviewModal data={draft} design={design} pads={pads} files={files} initial={showPreview} onDesign={setDesign} onClose={() => setShowPreview(null)} />}
       <History list={mine.slice(0, 5)} title="Your recent submissions" />
       <Toast message={toast} onDone={clearToast} />
     </Shell>
   )
 }
 
-function PreviewModal({ data, design, pads, onDesign, onClose }: { data: LetterheadData; design: DesignId; pads: number; onDesign: (d: DesignId) => void; onClose: () => void }) {
+type Product = 'letterhead' | 'file'
+
+function PreviewModal({ data, design, pads, files, initial, onDesign, onClose }: { data: LetterheadData; design: DesignId; pads: number; files: number; initial: { product: Product; page: FilePageId }; onDesign: (d: DesignId) => void; onClose: () => void }) {
+  const [product, setProduct] = useState<Product>(initial.product)
+  const [page, setPage] = useState<FilePageId>(initial.page)
   const index = DESIGNS.findIndex((d) => d.id === design)
   const current = DESIGNS[index]
   const step = useCallback((dir: number) => onDesign(DESIGNS[(index + dir + DESIGNS.length) % DESIGNS.length].id), [index, onDesign])
@@ -292,6 +323,10 @@ function PreviewModal({ data, design, pads, onDesign, onClose }: { data: Letterh
   return (
     <div className="mr-preview" role="dialog" aria-modal="true" aria-label="Letterhead preview">
       <header className="mr-preview-head">
+        <div className="mr-preview-tabs" role="tablist" aria-label="Product">
+          <button type="button" role="tab" aria-selected={product === 'letterhead'} onClick={() => setProduct('letterhead')}>Letterhead</button>
+          <button type="button" role="tab" aria-selected={product === 'file'} onClick={() => setProduct('file')}>Patient file</button>
+        </div>
         <div>
           <small>Preview · {index + 1} of {DESIGNS.length}</small>
           <strong>{current.name}</strong>
@@ -310,11 +345,18 @@ function PreviewModal({ data, design, pads, onDesign, onClose }: { data: Letterh
         }}
       >
         <button type="button" className="mr-preview-arrow" onClick={() => step(-1)} aria-label="Previous design"><ChevronLeft aria-hidden="true" /></button>
-        <div className="mr-preview-sheet"><div className="lh-frame"><Letterhead design={design} data={data} /></div></div>
+        <div className={`mr-preview-sheet ${product === 'file' ? 'is-file' : ''}`}>
+          <div className="lh-frame">{product === 'file' ? <PatientFile design={design} page={page} data={data} /> : <Letterhead design={design} data={data} />}</div>
+        </div>
         <button type="button" className="mr-preview-arrow" onClick={() => step(1)} aria-label="Next design"><ChevronRight aria-hidden="true" /></button>
       </div>
 
       <footer className="mr-preview-foot">
+        {product === 'file' && (
+          <div className="mr-preview-pages" role="tablist" aria-label="File page">
+            {FILE_PAGES.map((pg) => <button key={pg.id} type="button" role="tab" aria-selected={pg.id === page} onClick={() => setPage(pg.id)}>{pg.name}</button>)}
+          </div>
+        )}
         {missing && <p className="mr-preview-hint">Grey text is a sample — fill in the doctor’s name and clinic to see their own letterhead.</p>}
         <div className="mr-preview-chips" role="radiogroup" aria-label="Letterhead design">
           {DESIGNS.map((d) => (
@@ -322,7 +364,7 @@ function PreviewModal({ data, design, pads, onDesign, onClose }: { data: Letterh
           ))}
         </div>
         <div className="mr-preview-actions">
-          <span>{pads} pad{pads > 1 ? 's' : ''} · {pads * 100} sheets</span>
+          <span>{product === 'file' ? (files ? `${files} patient files` : 'No files added yet') : `${pads} pad${pads > 1 ? 's' : ''} · ${pads * 100} sheets`}</span>
           <button type="button" className="mr-primary" onClick={onClose}>Use {current.name} design</button>
         </div>
       </footer>

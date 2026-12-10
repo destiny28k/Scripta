@@ -38,30 +38,30 @@ const SAMPLE: Required<LetterheadData> = {
 }
 
 /** Returns the typed value, or the sample value styled as a placeholder. */
-function fieldGetter(data: LetterheadData) {
+export function fieldGetter(data: LetterheadData) {
   return (key: keyof LetterheadData): ReactNode => {
     const v = data[key]?.trim()
     return v ? v : <span className="lh-ph">{SAMPLE[key]}</span>
   }
 }
 
-function doctorName(data: LetterheadData): ReactNode {
+export function doctorName(data: LetterheadData): ReactNode {
   const raw = data.doctor?.trim().replace(/^dr\.?\s*/i, '')
   return raw ? `Dr. ${raw}` : <span className="lh-ph">{SAMPLE.doctor}</span>
 }
 
-function monogram(data: LetterheadData) {
+export function monogram(data: LetterheadData) {
   const raw = (data.doctor?.trim().replace(/^dr\.?\s*/i, '') || 'Ananya Mehta').split(/\s+/)
   return (raw[0][0] + (raw.length > 1 ? raw[raw.length - 1][0] : '')).toUpperCase()
 }
 
-function addressLine(data: LetterheadData, f: ReturnType<typeof fieldGetter>) {
+export function addressLine(data: LetterheadData, f: ReturnType<typeof fieldGetter>) {
   const has = data.address || data.city || data.state || data.pin
   if (!has) return <span className="lh-ph">{`${SAMPLE.address}, ${SAMPLE.city}, ${SAMPLE.state} – ${SAMPLE.pin}`}</span>
   return [data.address, data.city, data.state].filter((x) => x?.trim()).join(', ') + (data.pin ? ` – ${data.pin}` : '')
 }
 
-function phone(data: LetterheadData): ReactNode {
+export function phone(data: LetterheadData): ReactNode {
   const p = data.phone?.trim()
   if (!p) return <span className="lh-ph">{SAMPLE.phone}</span>
   return p.startsWith('+') ? p : `+91 ${p}`

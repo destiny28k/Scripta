@@ -32,6 +32,7 @@ export type DoctorSubmission = {
   status: SubmissionStatus
   pads: number
   sheetsPerPad: number
+  filesQty?: number
   instructions?: string
   letterheadFile?: string
   design?: string

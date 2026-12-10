@@ -1,5 +1,6 @@
 'use client'
 
+import { FILE_PAGES, PatientFile } from '@/components/patient-file'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import {
@@ -49,8 +50,8 @@ function daysAgo(iso: string) {
 }
 
 function exportCsv(rows: DoctorSubmission[]) {
-  const headers = ['ID', 'Doctor', 'Degree', 'Specialization', 'Registration', 'Clinic', 'Address', 'City', 'State', 'PIN', 'Phone', 'MR', 'Date', 'Status', 'Pads', 'Sheets/Pad', 'Instructions']
-  const lines = rows.map((r) => [r.id, r.doctor, r.degree, r.specialization, r.registration, r.clinic, r.address, r.city, r.state, r.pin, r.phone, r.mrName, r.date, r.status, r.pads, r.sheetsPerPad, r.instructions ?? ''])
+  const headers = ['ID', 'Doctor', 'Degree', 'Specialization', 'Registration', 'Clinic', 'Address', 'City', 'State', 'PIN', 'Phone', 'MR', 'Date', 'Status', 'Pads', 'Sheets/Pad', 'Patient files', 'Instructions']
+  const lines = rows.map((r) => [r.id, r.doctor, r.degree, r.specialization, r.registration, r.clinic, r.address, r.city, r.state, r.pin, r.phone, r.mrName, r.date, r.status, r.pads, r.sheetsPerPad, r.filesQty ?? 0, r.instructions ?? ''])
   const csv = [headers, ...lines].map((line) => line.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(',')).join('\n')
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
   const a = document.createElement('a')
@@ -286,7 +287,7 @@ function SubmissionDrawer({ sub, onClose, onStatus }: { sub: DoctorSubmission; o
   const rows: [string, string][] = [
     ['Qualification', sub.degree], ['Specialization', sub.specialization], ['Registration no.', sub.registration],
     ['Hospital / clinic', sub.clinic], ['Address', [sub.address, sub.city, sub.state, sub.pin].filter(Boolean).join(', ')],
-    ['Phone', sub.phone || '—'], ['Timings', sub.timings || '—'], ['Design', DESIGNS.find((d) => d.id === sub.design)?.name ?? 'Heritage'], ['Pads', `${sub.pads} × ${sub.sheetsPerPad} sheets`], ['Letterhead file', sub.letterheadFile || 'Not uploaded'],
+    ['Phone', sub.phone || '—'], ['Timings', sub.timings || '—'], ['Design', DESIGNS.find((d) => d.id === sub.design)?.name ?? 'Heritage'], ['Pads', `${sub.pads} × ${sub.sheetsPerPad} sheets`], ['Patient files', sub.filesQty ? `${sub.filesQty} files` : 'None'], ['Letterhead file', sub.letterheadFile || 'Not uploaded'],
     ['Instructions', sub.instructions || '—'], ['Submitted by', sub.mrName], ['Submitted on', formatDate(sub.date)],
   ]
   return (
@@ -300,6 +301,14 @@ function SubmissionDrawer({ sub, onClose, onStatus }: { sub: DoctorSubmission; o
           <div className="lh-frame"><Letterhead design={sub.design} data={sub} /></div>
           <p>Letterhead preview as chosen by {sub.mrName}</p>
         </div>
+        {!!sub.filesQty && (
+          <div className="drawer-file-pages">
+            {FILE_PAGES.map((pg) => (
+              <figure key={pg.id}><div className="lh-frame"><PatientFile design={sub.design} page={pg.id} data={sub} /></div><figcaption>{pg.name}</figcaption></figure>
+            ))}
+            <p>Patient file · {sub.filesQty} copies</p>
+          </div>
+        )}
         <dl className="detail-list">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {sub.fileUrl && <a className="button button-secondary" href={sub.fileUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" /> View uploaded letterhead</a>}
         <div className="drawer-actions">

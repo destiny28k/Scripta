@@ -34,6 +34,7 @@ export const POST = handle(async (req: Request, ctx: Ctx) => {
   const rawPhone = get('phone', 20).replace(/\s/g, '')
   if (rawPhone && !/^[6-9][0-9]{9}$/.test(rawPhone)) throw new HttpError(400, 'Mobile number must be a valid 10-digit number.')
   const pads = Math.min(50, Math.max(1, Number(get('pads', 3)) || 4))
+  const filesQty = Math.min(5000, Math.max(0, Math.round(Number(get('files', 6)) || 0)))
   const design = DESIGNS.has(get('design')) ? get('design') : 'heritage'
 
   const subId = id('doc')
@@ -51,13 +52,13 @@ export const POST = handle(async (req: Request, ctx: Ctx) => {
 
   await d
     .prepare(
-      `INSERT INTO submissions (id, org_id, rep_id, rep_name, doctor, degree, specialization, registration, clinic, address, city, state, pin, phone, timings, design, pads, sheets_per_pad, instructions, file_key, file_name)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, ?, ?, ?)`,
+      `INSERT INTO submissions (id, org_id, rep_id, rep_name, doctor, degree, specialization, registration, clinic, address, city, state, pin, phone, timings, design, pads, sheets_per_pad, files_qty, instructions, file_key, file_name)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, ?, ?, ?, ?)`,
     )
     .bind(
       subId, rep.org_id, rep.id, rep.name, `Dr. ${name}`, required.qualification, required.specialization, required.registration,
       required.clinic, required.address, required.city, required.state, required.pin, rawPhone ? `+91 ${rawPhone}` : '',
-      get('timings', 120), design, pads, get('instructions', 1000), fileKey, fileName,
+      get('timings', 120), design, pads, filesQty, get('instructions', 1000), fileKey, fileName,
     )
     .run()
   return json({ ok: true, id: subId, doctor: `Dr. ${name}` }, 201)

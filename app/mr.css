@@ -209,3 +209,30 @@
   .mr-preview-actions { flex-direction: column; gap: 8px; }
   .mr-preview-actions .mr-primary { width: 100%; }
 }
+
+/* Patient file thumbnails in the form */
+.mr-file-pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mr-file-page { display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1.5px solid var(--mr-line); border-radius: 12px; background: #f7f9fb; font: inherit; color: var(--mr-ink); cursor: pointer; text-align: center; transition: border-color .15s, transform .15s; }
+.mr-file-page:hover { border-color: var(--mr-accent); transform: translateY(-1px); }
+.mr-file-page > span { font-size: 12.5px; font-weight: 650; }
+
+/* Product + page tabs in the full preview */
+.mr-preview-head { flex-wrap: wrap; }
+.mr-preview-tabs { order: 2; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.1); }
+.mr-preview-head > div:not(.mr-preview-tabs) { order: 1; }
+.mr-preview-close { order: 3; }
+.mr-preview-tabs button { padding: 7px 14px; border: 0; border-radius: 999px; background: transparent; color: rgba(255,255,255,.8); font: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer; }
+.mr-preview-tabs button[aria-selected="true"] { background: #fff; color: #101c2c; }
+.mr-preview-pages { display: flex; justify-content: center; gap: 6px; }
+.mr-preview-pages button { padding: 6px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: rgba(255,255,255,.65); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.mr-preview-pages button[aria-selected="true"] { border-bottom-color: #5eb5a8; color: #fff; }
+.mr-preview-sheet.is-file { width: min(100%, 620px, calc((100svh - 290px) * .75)); }
+.mr-preview-sheet .pf { box-shadow: 0 24px 60px -12px rgba(0,0,0,.55); }
+@media (max-width: 640px) {
+  .mr-file-pages { gap: 8px; }
+  .mr-file-page { padding: 6px; }
+  .mr-file-page > span { font-size: 11px; }
+  .mr-preview-tabs { order: 4; width: 100%; justify-content: center; margin-top: 6px; }
+  .mr-preview-tabs button { flex: 1; }
+  .mr-preview-sheet.is-file { width: min(100%, calc((100svh - 320px) * .75)); }
+}

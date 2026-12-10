@@ -1,0 +1,104 @@
+/* ===== Patient file (folder) — scales with its container, 9 × 12 in portrait ===== */
+.pf {
+  --serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --display: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --sans: var(--font-montserrat), Montserrat, 'Helvetica Neue', Arial, sans-serif;
+  /* theme defaults (Heritage) */
+  --pf-paper: #fffdf7; --pf-ink: #2b2622; --pf-soft: #6b6256; --pf-accent: #9a7633; --pf-line: #c9a45c;
+  --pf-cover: #fffdf7; --pf-cover-ink: #2b2622; --pf-cover-soft: #5b5248; --pf-head: var(--serif); --pf-tint: rgba(201, 164, 92, .1);
+  position: relative; overflow: hidden; width: 100%; aspect-ratio: 3 / 4;
+  display: flex; flex-direction: column; padding: 7cqw 7.5cqw;
+  background: var(--pf-paper); color: var(--pf-ink); font-family: var(--sans); font-size: 2.1cqw; line-height: 1.4;
+  box-shadow: 0 0.4cqw 2.4cqw rgba(20, 30, 50, .14), 0 0 0 1px rgba(20, 30, 50, .06); user-select: none;
+}
+.pf h3, .pf p { margin: 0; }
+.pf .lh-ph { opacity: .45; }
+
+/* Themes */
+.pf-executive { --pf-paper: #fff; --pf-ink: #1b2a41; --pf-soft: #5b6b82; --pf-accent: #b08a45; --pf-line: #c9a45c; --pf-cover: linear-gradient(160deg, #13284a, #1d3b66); --pf-cover-ink: #fff; --pf-cover-soft: rgba(255,255,255,.72); --pf-head: var(--display); --pf-tint: rgba(19, 40, 74, .06); }
+.pf-clarity { --pf-paper: #fff; --pf-ink: #12202e; --pf-soft: #5c6b78; --pf-accent: #0f766e; --pf-line: #5eb5a8; --pf-cover: #fff; --pf-cover-ink: #12202e; --pf-cover-soft: #5c6b78; --pf-head: var(--sans); --pf-tint: rgba(15, 118, 110, .07); }
+.pf-prestige { --pf-paper: #fff; --pf-ink: #17302a; --pf-soft: #50655f; --pf-accent: #c9a45c; --pf-line: #c9a45c; --pf-cover: linear-gradient(150deg, #0b3d33 0%, #11594a 55%, #1b7a64 100%); --pf-cover-ink: #fff; --pf-cover-soft: rgba(255,255,255,.75); --pf-head: var(--display); --pf-tint: rgba(17, 89, 74, .07); }
+
+/* Covers use the cover colours */
+.pf-page-front, .pf-page-back { background: var(--pf-cover); color: var(--pf-cover-ink); }
+.pf-page-front .lh-ph, .pf-page-back .lh-ph { opacity: .55; }
+.pf-heritage.pf-page-front::before, .pf-heritage.pf-page-back::before { content: ""; position: absolute; inset: 2.6cqw; border: 0.18cqw solid var(--pf-line); pointer-events: none; }
+.pf-heritage.pf-page-front::after, .pf-heritage.pf-page-back::after { content: ""; position: absolute; inset: 3.5cqw; border: 0.08cqw solid rgba(201,164,92,.55); pointer-events: none; }
+.pf-executive.pf-page-front::before, .pf-executive.pf-page-back::before { content: ""; position: absolute; left: 5cqw; top: 0; bottom: 0; width: 0.5cqw; background: var(--pf-line); }
+.pf-clarity.pf-page-front::before, .pf-clarity.pf-page-back::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2cqw; background: linear-gradient(90deg, #0f766e 0 62%, #5eb5a8 62% 80%, #cfe9e4 80%); }
+.pf-clarity.pf-page-front::after, .pf-clarity.pf-page-back::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1cqw; background: #0f766e; }
+.pf-prestige.pf-page-front::before, .pf-prestige.pf-page-back::before { content: ""; position: absolute; right: -18cqw; top: -18cqw; width: 60cqw; height: 60cqw; border-radius: 50%; border: 0.3cqw solid rgba(201,164,92,.35); box-shadow: 0 0 0 4cqw rgba(255,255,255,.03); pointer-events: none; }
+
+/* Emblem / monogram */
+.pf-mono { display: grid; place-items: center; width: 11cqw; height: 11cqw; margin: 0 auto 2.6cqw; border: 0.22cqw solid var(--pf-line); border-radius: 50%; font-family: var(--serif); font-size: 4.4cqw; font-weight: 600; color: var(--pf-line); letter-spacing: .04em; }
+.pf-emblem { display: block; width: 10cqw; height: 10cqw; margin: 0 auto 2.6cqw; color: var(--pf-accent); }
+.pf-prestige .pf-emblem { color: #e9d3a1; }
+.pf-emblem svg { width: 100%; height: 100%; }
+
+/* ---- Front cover ---- */
+.pf-page-front { text-align: center; }
+.pf-cover-top { position: relative; z-index: 1; padding-top: 5cqw; }
+.pf-cover-top h3 { font-family: var(--pf-head); font-size: 6.8cqw; font-weight: 600; line-height: 1.08; letter-spacing: .02em; }
+.pf-heritage .pf-cover-top h3 { letter-spacing: .06em; }
+.pf-clarity .pf-cover-top h3 { font-size: 6cqw; }
+.pf-degree { margin-top: 1.2cqw; font-family: var(--serif); font-style: italic; font-size: 3.2cqw; color: var(--pf-cover-soft); }
+.pf-clarity .pf-degree { font-family: var(--sans); font-style: normal; font-size: 2.5cqw; }
+.pf-spec { margin-top: 1.2cqw; font-size: 2.1cqw; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--pf-accent); }
+.pf-executive .pf-spec, .pf-prestige .pf-spec { color: #e2c487; }
+.pf-reg { margin-top: 0.8cqw; font-size: 1.8cqw; letter-spacing: .08em; color: var(--pf-cover-soft); }
+.pf-clinic { position: relative; z-index: 1; display: flex; align-items: center; gap: 3cqw; margin: 6cqw 0 0; }
+.pf-clinic strong { font-family: var(--pf-head); font-size: 3.4cqw; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+.pf-rule { flex: 1; height: 0.16cqw; background: var(--pf-line); opacity: .8; }
+.pf-patient-card { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 3.4cqw; margin: auto 3cqw 0; padding: 4.4cqw 5cqw 5cqw; border: 0.18cqw solid var(--pf-line); border-radius: 1.6cqw; text-align: left; background: rgba(255,255,255,.55); color: var(--pf-ink); }
+.pf-executive .pf-patient-card, .pf-prestige .pf-patient-card { background: rgba(255,255,255,.96); border-color: rgba(255,255,255,.4); }
+.pf-card-title { margin-bottom: 0.4cqw; text-align: center; font-size: 2cqw; font-weight: 700; letter-spacing: .34em; text-transform: uppercase; color: var(--pf-accent); }
+.pf-executive .pf-card-title { color: #13284a; }
+.pf-prestige .pf-card-title { color: #11594a; }
+.pf-line { display: flex; align-items: flex-end; gap: 1.4cqw; flex: 1; font-size: 2cqw; color: var(--pf-soft); white-space: nowrap; }
+.pf-line i { flex: 1; border-bottom: 0.18cqw dotted #b9bec7; transform: translateY(-0.5cqw); }
+.pf-line-row { display: flex; gap: 4cqw; }
+.pf-cover-foot { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.6cqw; margin-top: 5cqw; font-size: 1.9cqw; color: var(--pf-cover-soft); }
+
+/* ---- Inside page (page 3) ---- */
+.pf-page-inside { padding: 6cqw 6.5cqw; }
+.pf-inside-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 4cqw; padding-bottom: 2.4cqw; border-bottom: 0.3cqw solid var(--pf-accent); }
+.pf-inside-head > div { display: flex; flex-direction: column; gap: 0.4cqw; }
+.pf-inside-head strong { font-family: var(--pf-head); font-size: 3.8cqw; font-weight: 600; line-height: 1.1; }
+.pf-inside-head span { font-size: 1.8cqw; color: var(--pf-soft); }
+.pf-inside-clinic { align-items: flex-end; text-align: right; }
+.pf-inside-clinic strong { font-size: 2.6cqw; }
+.pf-prestige .pf-inside-head, .pf-executive .pf-inside-head { border-bottom-color: var(--pf-ink); }
+.pf-inside-patient { display: flex; gap: 3cqw; margin-top: 3.2cqw; }
+.pf-inside-patient .pf-line:first-child { flex: 2.2; }
+.pf-section-title { margin: 4cqw 0 1.6cqw !important; font-size: 1.9cqw; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--pf-accent); }
+.pf-executive .pf-section-title { color: #13284a; }
+.pf-prestige .pf-section-title { color: #11594a; }
+.pf-table { flex: 1; display: flex; flex-direction: column; border: 0.16cqw solid rgba(0,0,0,.14); border-radius: 1cqw; overflow: hidden; }
+.pf-tr { flex: 1; display: grid; grid-template-columns: 14% 36% 36% 14%; border-top: 0.12cqw solid rgba(0,0,0,.1); }
+.pf-tr:first-child { border-top: 0; }
+.pf-tr span { border-left: 0.12cqw solid rgba(0,0,0,.1); }
+.pf-tr span:first-child { border-left: 0; }
+.pf-th { flex: none; background: var(--pf-tint); }
+.pf-th span { padding: 1.4cqw 1.6cqw; font-size: 1.7cqw; font-weight: 700; color: var(--pf-ink); }
+.pf-vitals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.4cqw; margin-top: 3cqw; font-size: 1.7cqw; color: var(--pf-soft); }
+.pf-vitals span { display: flex; flex-direction: column; gap: 2.4cqw; }
+.pf-vitals i { border-bottom: 0.16cqw dotted #b9bec7; }
+
+/* ---- Back cover ---- */
+.pf-page-back { text-align: center; }
+.pf-back-main { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.4cqw; margin-top: 12cqw; }
+.pf-back-clinic { font-family: var(--pf-head); font-size: 5cqw; font-weight: 600; line-height: 1.1; }
+.pf-back-addr { max-width: 80%; font-size: 2.2cqw; color: var(--pf-cover-soft); }
+.pf-back-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; width: 100%; margin-top: 5cqw; }
+.pf-back-grid > div { display: flex; flex-direction: column; gap: 1cqw; padding: 3.2cqw 2cqw; border: 0.16cqw solid var(--pf-line); border-radius: 1.4cqw; font-size: 2.2cqw; }
+.pf-back-grid small { font-size: 1.6cqw; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--pf-accent); }
+.pf-executive .pf-back-grid small, .pf-prestige .pf-back-grid small { color: #e2c487; }
+.pf-notes { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.4cqw; margin: auto 0 0; padding: 0; list-style: none; font-size: 2.1cqw; color: var(--pf-cover-soft); }
+.pf-notes li::before { content: "•"; margin-right: 1.4cqw; color: var(--pf-accent); }
+.pf-back-foot { position: relative; z-index: 1; display: flex; justify-content: center; gap: 2cqw; margin-top: 5cqw; padding-top: 2.6cqw; border-top: 0.16cqw solid var(--pf-line); font-size: 1.9cqw; letter-spacing: .06em; color: var(--pf-cover-soft); }
+
+/* Admin drawer: file pages */
+.drawer-file-pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.drawer-file-pages figure { margin: 0; }
+.drawer-file-pages figcaption { margin-top: 6px; text-align: center; font-size: 11.5px; color: #6b7a8f; }
+.drawer-file-pages p { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 13px; color: #6b7a8f; }
