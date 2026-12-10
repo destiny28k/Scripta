@@ -75,7 +75,7 @@ export function MRPortal({ token }: { token: string }) {
   const [justSubmitted, setJustSubmitted] = useState('')
   const [toast, setToast] = useState('')
   const [pads, setPads] = useState(4)
-  const [design, setDesign] = useState<DesignId>('heritage')
+  const [design, setDesign] = useState<DesignId>('prestige')
   const [showPreview, setShowPreview] = useState<null | { product: Product; page: FilePageId }>(null)
   const [files, setFiles] = useState(0)
   const [draft, setDraft] = useState<LetterheadData>({})

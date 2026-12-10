@@ -35,7 +35,7 @@ export const POST = handle(async (req: Request, ctx: Ctx) => {
   if (rawPhone && !/^[6-9][0-9]{9}$/.test(rawPhone)) throw new HttpError(400, 'Mobile number must be a valid 10-digit number.')
   const pads = Math.min(50, Math.max(1, Number(get('pads', 3)) || 4))
   const filesQty = Math.min(5000, Math.max(0, Math.round(Number(get('files', 6)) || 0)))
-  const design = DESIGNS.has(get('design')) ? get('design') : 'heritage'
+  const design = DESIGNS.has(get('design')) ? get('design') : 'prestige'
 
   const subId = id('doc')
   let fileKey: string | null = null
