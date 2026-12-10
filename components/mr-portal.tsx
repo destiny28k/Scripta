@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent, ReactNode } from 'react'
-import { Building2, Camera, CheckCircle2, FileText, Link2Off, Palette, Plus, ShieldCheck, Stethoscope, X } from 'lucide-react'
+import { Building2, Camera, CheckCircle2, ChevronLeft, ChevronRight, Eye, FileText, Link2Off, Palette, Plus, ShieldCheck, Stethoscope, X } from 'lucide-react'
 import { DESIGNS, Letterhead, type DesignId, type LetterheadData } from '@/components/letterhead-designs'
 import { PRODUCT_NAME, VENDOR_NAME, degrees, indianStates, specialties, type DoctorSubmission } from '@/lib/letterhead-data'
 import { formatDate, initials, submitDoctor, todayIso, usePublicLink } from '@/lib/store'
@@ -75,6 +75,7 @@ export function MRPortal({ token }: { token: string }) {
   const [toast, setToast] = useState('')
   const [pads, setPads] = useState(4)
   const [design, setDesign] = useState<DesignId>('heritage')
+  const [showPreview, setShowPreview] = useState(false)
   const [draft, setDraft] = useState<LetterheadData>({})
   const [lastSubmitted, setLastSubmitted] = useState<{ design: DesignId; data: LetterheadData } | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
@@ -204,7 +205,7 @@ export function MRPortal({ token }: { token: string }) {
             </div>
             <div className="mr-design-caption">
               <span><strong>{DESIGNS.find((d) => d.id === design)?.name}</strong> · {DESIGNS.find((d) => d.id === design)?.note}</span>
-              <span className="mr-live">LIVE</span>
+              <button type="button" className="mr-preview-link" onClick={() => setShowPreview(true)}><Eye aria-hidden="true" /> Full preview</button>
             </div>
             <div className="mr-design-options" role="radiogroup" aria-label="Letterhead design">
               {DESIGNS.map((d) => (
@@ -254,13 +255,78 @@ export function MRPortal({ token }: { token: string }) {
         {submitError && <p className="mr-error mr-submit-error" role="alert">{submitError}</p>}
         <div className="mr-submit-bar">
           <span className="mr-submit-note"><ShieldCheck aria-hidden="true" /> Shared only with {orgName}</span>
-          <button className="mr-primary" type="submit" disabled={busy}>{busy ? 'Submitting…' : 'Submit doctor details'}</button>
+          <div className="mr-submit-actions">
+            <button className="mr-secondary" type="button" onClick={() => setShowPreview(true)}><Eye aria-hidden="true" /> Preview</button>
+            <button className="mr-primary" type="submit" disabled={busy}>{busy ? 'Submitting…' : 'Submit doctor details'}</button>
+          </div>
         </div>
       </form>
 
+      {showPreview && <PreviewModal data={draft} design={design} pads={pads} onDesign={setDesign} onClose={() => setShowPreview(false)} />}
       <History list={mine.slice(0, 5)} title="Your recent submissions" />
       <Toast message={toast} onDone={clearToast} />
     </Shell>
+  )
+}
+
+function PreviewModal({ data, design, pads, onDesign, onClose }: { data: LetterheadData; design: DesignId; pads: number; onDesign: (d: DesignId) => void; onClose: () => void }) {
+  const index = DESIGNS.findIndex((d) => d.id === design)
+  const current = DESIGNS[index]
+  const step = useCallback((dir: number) => onDesign(DESIGNS[(index + dir + DESIGNS.length) % DESIGNS.length].id), [index, onDesign])
+  const touchX = useRef<number | null>(null)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') step(1)
+      if (e.key === 'ArrowLeft') step(-1)
+    }
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', onKey) }
+  }, [onClose, step])
+
+  const missing = !data.doctor || !data.clinic
+
+  return (
+    <div className="mr-preview" role="dialog" aria-modal="true" aria-label="Letterhead preview">
+      <header className="mr-preview-head">
+        <div>
+          <small>Preview · {index + 1} of {DESIGNS.length}</small>
+          <strong>{current.name}</strong>
+        </div>
+        <button type="button" className="mr-preview-close" onClick={onClose} aria-label="Close preview"><X aria-hidden="true" /></button>
+      </header>
+
+      <div
+        className="mr-preview-stage"
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return
+          const dx = e.changedTouches[0].clientX - touchX.current
+          if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
+          touchX.current = null
+        }}
+      >
+        <button type="button" className="mr-preview-arrow" onClick={() => step(-1)} aria-label="Previous design"><ChevronLeft aria-hidden="true" /></button>
+        <div className="mr-preview-sheet"><div className="lh-frame"><Letterhead design={design} data={data} /></div></div>
+        <button type="button" className="mr-preview-arrow" onClick={() => step(1)} aria-label="Next design"><ChevronRight aria-hidden="true" /></button>
+      </div>
+
+      <footer className="mr-preview-foot">
+        {missing && <p className="mr-preview-hint">Grey text is a sample — fill in the doctor’s name and clinic to see their own letterhead.</p>}
+        <div className="mr-preview-chips" role="radiogroup" aria-label="Letterhead design">
+          {DESIGNS.map((d) => (
+            <button key={d.id} type="button" role="radio" aria-checked={d.id === design} className="mr-preview-chip" onClick={() => onDesign(d.id)}>{d.name}</button>
+          ))}
+        </div>
+        <div className="mr-preview-actions">
+          <span>{pads} pad{pads > 1 ? 's' : ''} · {pads * 100} sheets</span>
+          <button type="button" className="mr-primary" onClick={onClose}>Use {current.name} design</button>
+        </div>
+      </footer>
+    </div>
   )
 }
 
