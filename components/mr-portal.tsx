@@ -183,16 +183,24 @@ export function MRPortal({ token }: { token: string }) {
   return (
     <Shell>
       <section className="mr-hello">
-        <span className="mr-avatar">{initials(rep.name)}</span>
-        <div>
-          <h1>Hi {rep.name.split(' ')[0]} 👋</h1>
-          <p>Add a doctor’s details for {orgName} letterheads.</p>
+        <div className="mr-hello-top">
+          <span className="mr-avatar">{initials(rep.name)}</span>
+          <div className="mr-hello-copy">
+            <small>{orgName} · Welcome, {rep.name.split(' ')[0]}</small>
+            <h1>Add a new doctor</h1>
+            <p>Fill in the details at the clinic and let the doctor pick a letterhead design.</p>
+          </div>
+          {mine.length > 0 && <span className="mr-count"><strong>{mine.length}</strong> doctor{mine.length > 1 ? 's' : ''} added</span>}
         </div>
-        {mine.length > 0 && <span className="mr-count"><strong>{mine.length}</strong> submitted</span>}
+        <ol className="mr-steps">
+          <li><b>1</b>Doctor details</li>
+          <li><b>2</b>Clinic</li>
+          <li><b>3</b>Design &amp; quantity</li>
+        </ol>
+        <p className="mr-legend">Takes about 2 minutes · fields marked <em>*</em> are required</p>
       </section>
 
       <form className="mr-form" onSubmit={submit} onChange={(e) => setDraft(readDraft(e.currentTarget))}>
-        <p className="mr-legend">Fields marked <em>*</em> are required. Takes about 2 minutes.</p>
 
         <Section icon={<Stethoscope aria-hidden="true" />} title="Doctor details" sub="As it should appear on the letterhead">
           <Field name="fullName" label="Doctor’s full name" placeholder="e.g. Ananya Mehta" autoComplete="name" hint="Don’t add “Dr.” — we add it for you" wide />

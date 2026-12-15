@@ -6,7 +6,7 @@ import { addressLine, doctorName, fieldGetter, monogram, phone, type DesignId, t
 /** A doctor's patient file (folder): front cover, inside page (page 3) and back cover, themed like the letterhead. */
 export const FILE_PAGES = [
   { id: 'front', name: 'Front cover' },
-  { id: 'inside', name: 'Inside · page 3' },
+  { id: 'inside', name: 'Inside page' },
   { id: 'back', name: 'Back cover' },
 ] as const
 

@@ -279,3 +279,28 @@
   /* Keep the whole picker on screen: the sheet shrinks to the window height */
   .mr-page .mr-design-preview .lh-frame { max-width: max(220px, min(100%, calc((100vh - 540px) * .7071))); }
 }
+
+/* ===== Welcome card ===== */
+.mr-page .mr-hello { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 18px; border: 1px solid #e6eaf0; border-radius: 16px; background: linear-gradient(135deg, #fff 55%, #f1f8f6); box-shadow: 0 1px 2px rgba(16, 32, 56, .04), 0 6px 20px rgba(16, 32, 56, .04); }
+.mr-hello-top { display: flex; align-items: flex-start; gap: 14px; }
+.mr-hello-copy { flex: 1; min-width: 0; }
+.mr-hello-copy small { display: block; margin-bottom: 4px; color: var(--mr-teal); font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.mr-page .mr-hello h1 { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -.01em; }
+.mr-page .mr-hello-copy p { margin: 4px 0 0; color: var(--mr-muted); font-size: 14px; }
+.mr-page .mr-hello .mr-avatar { width: 46px; height: 46px; background: #e3f1ee; color: #1f6f68; font-size: 15px; }
+.mr-page .mr-count { padding: 6px 12px; border-color: #d8ebe6; background: #f2faf8; color: #3f6f66; }
+.mr-page .mr-count strong { color: #1f6f68; }
+.mr-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 14px 0 0; border-top: 1px solid #edf0f4; list-style: none; }
+.mr-steps li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid #e3e8ef; border-radius: 999px; background: #fff; color: #2b3d55; font-size: 13px; font-weight: 600; }
+.mr-steps b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--mr-accent); color: #fff; font-size: 11.5px; }
+.mr-page .mr-hello .mr-legend { margin: -4px 0 0; padding: 0; font-size: 12.5px; }
+@media (max-width: 480px) {
+  .mr-page .mr-hello { padding: 16px 14px; }
+  .mr-hello-top .mr-count { display: none; }
+  .mr-page .mr-hello h1 { font-size: 19px; }
+  .mr-steps li { font-size: 12px; padding-right: 10px; }
+}
+@media (min-width: 640px) {
+  .mr-page .mr-hello { padding: 22px 24px; }
+  .mr-page .mr-hello h1 { font-size: 24px; }
+}
