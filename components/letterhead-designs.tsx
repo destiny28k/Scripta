@@ -15,7 +15,8 @@ export type LetterheadData = {
   timings?: string
 }
 
-export const DESIGNS = [
+/** Every design ever offered, so older orders still render and keep their name. */
+export const ALL_DESIGNS = [
   { id: 'heritage', name: 'Heritage', note: 'Classic serif · gold' },
   { id: 'executive', name: 'Executive', note: 'Navy · bold & modern' },
   { id: 'clarity', name: 'Clarity', note: 'Minimal · teal accent' },
@@ -27,7 +28,12 @@ export const DESIGNS = [
   { id: 'studio', name: 'Studio', note: 'Modern · large sketch' },
 ] as const
 
-export type DesignId = (typeof DESIGNS)[number]['id']
+export type DesignId = (typeof ALL_DESIGNS)[number]['id']
+
+/** Designs MRs can pick today (the sketch designs). */
+const CURRENT = ['vital', 'sage', 'aura', 'monarch', 'studio']
+export const DESIGNS = ALL_DESIGNS.filter((d) => CURRENT.includes(d.id))
+export const DEFAULT_DESIGN: DesignId = 'vital'
 
 const SAMPLE: Required<LetterheadData> = {
   doctor: 'Dr. Ananya Mehta',

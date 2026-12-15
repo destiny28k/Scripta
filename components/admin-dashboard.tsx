@@ -29,7 +29,7 @@ import { useRouter } from 'next/navigation'
 import { type DoctorSubmission, type MedicalRep, type SubmissionStatus } from '@/lib/letterhead-data'
 import { createRep, formatDate, initials, logout, setSubmissionStatus, todayIso, updateProfile, updateRep, useMe, useReps, useSubmissions, type Me } from '@/lib/store'
 import { BrandMark, StatusBadge, Toast } from '@/components/letterhead-ui'
-import { DESIGNS, Letterhead } from '@/components/letterhead-designs'
+import { ALL_DESIGNS, Letterhead } from '@/components/letterhead-designs'
 
 type Tab = 'Overview' | 'Medical Representatives' | 'Doctor Submissions' | 'Profile'
 
@@ -288,7 +288,7 @@ function SubmissionDrawer({ sub, onClose, onStatus }: { sub: DoctorSubmission; o
   const rows: [string, string][] = [
     ['Qualification', sub.degree], ['Specialization', sub.specialization], ['Registration no.', sub.registration],
     ['Hospital / clinic', sub.clinic], ['Address', [sub.address, sub.city, sub.state, sub.pin].filter(Boolean).join(', ')],
-    ['Phone', sub.phone || '—'], ['Timings', sub.timings || '—'], ['Design', DESIGNS.find((d) => d.id === sub.design)?.name ?? 'Heritage'], ['Pads', `${sub.pads} × ${sub.sheetsPerPad} sheets`], ['Patient files', sub.filesQty ? `${sub.filesQty} files` : 'None'], ['Letterhead file', sub.letterheadFile || 'Not uploaded'],
+    ['Phone', sub.phone || '—'], ['Timings', sub.timings || '—'], ['Design', ALL_DESIGNS.find((d) => d.id === sub.design)?.name ?? 'Heritage'], ['Pads', `${sub.pads} × ${sub.sheetsPerPad} sheets`], ['Patient files', sub.filesQty ? `${sub.filesQty} files` : 'None'], ['Letterhead file', sub.letterheadFile || 'Not uploaded'],
     ['Instructions', sub.instructions || '—'], ['Submitted by', sub.mrName], ['Submitted on', formatDate(sub.date)],
   ]
   return (

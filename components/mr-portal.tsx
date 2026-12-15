@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent, ReactNode } from 'react'
 import { Building2, Camera, CheckCircle2, ChevronLeft, ChevronRight, Eye, FileText, FolderOpen, Link2Off, Palette, Plus, ShieldCheck, Stethoscope, X } from 'lucide-react'
-import { DESIGNS, Letterhead, type DesignId, type LetterheadData } from '@/components/letterhead-designs'
+import { DEFAULT_DESIGN, DESIGNS, Letterhead, type DesignId, type LetterheadData } from '@/components/letterhead-designs'
 import { FILE_PAGES, PatientFile, type FilePageId } from '@/components/patient-file'
 import { PRODUCT_NAME, VENDOR_NAME, degrees, indianStates, specialties, type DoctorSubmission } from '@/lib/letterhead-data'
 import { formatDate, initials, submitDoctor, todayIso, usePublicLink } from '@/lib/store'
@@ -75,7 +75,7 @@ export function MRPortal({ token }: { token: string }) {
   const [justSubmitted, setJustSubmitted] = useState('')
   const [toast, setToast] = useState('')
   const [pads, setPads] = useState(4)
-  const [design, setDesign] = useState<DesignId>('prestige')
+  const [design, setDesign] = useState<DesignId>(DEFAULT_DESIGN)
   const [showPreview, setShowPreview] = useState<null | { product: Product; page: FilePageId }>(null)
   const [files, setFiles] = useState(0)
   const [draft, setDraft] = useState<LetterheadData>({})

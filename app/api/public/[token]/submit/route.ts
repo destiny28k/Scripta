@@ -2,7 +2,8 @@ import { db, env, handle, HttpError, id, json } from '@/lib/server/core'
 
 type Ctx = { params: Promise<{ token: string }> }
 
-const DESIGNS = new Set(['heritage', 'executive', 'clarity', 'prestige', 'vital', 'sage', 'aura', 'monarch', 'studio'])
+// Only the designs MRs can pick today; older ones remain viewable on past orders.
+const DESIGNS = new Set(['vital', 'sage', 'aura', 'monarch', 'studio'])
 const FILE_TYPES = new Set(['image/jpeg', 'image/png', 'application/pdf'])
 const MAX_FILE = 10 * 1024 * 1024
 
@@ -35,7 +36,7 @@ export const POST = handle(async (req: Request, ctx: Ctx) => {
   if (rawPhone && !/^[6-9][0-9]{9}$/.test(rawPhone)) throw new HttpError(400, 'Mobile number must be a valid 10-digit number.')
   const pads = Math.min(50, Math.max(1, Number(get('pads', 3)) || 4))
   const filesQty = Math.min(5000, Math.max(0, Math.round(Number(get('files', 6)) || 0)))
-  const design = DESIGNS.has(get('design')) ? get('design') : 'prestige'
+  const design = DESIGNS.has(get('design')) ? get('design') : 'vital'
 
   const subId = id('doc')
   let fileKey: string | null = null

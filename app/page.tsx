@@ -1,17 +1,11 @@
 import { cookies } from 'next/headers'
-import { Letterhead } from '@/components/letterhead-designs'
+import { HeroStack } from '@/components/hero-stack'
 
 const ERRORS: Record<string, string> = {
   cancelled: 'Sign-in was cancelled. You can try again whenever you’re ready.',
   expired: 'That sign-in attempt expired. Please try again.',
   google: 'We couldn’t complete sign-in with Google. Please try again.',
   not_configured: 'Google sign-in isn’t available right now. Please contact support.',
-}
-
-const sample = {
-  doctor: 'Dr. Ananya Mehta', degree: 'MBBS, MD (Medicine)', specialization: 'Cardiology', registration: 'KA-2014-00871',
-  clinic: 'Sunrise Heart Clinic', address: '12, MG Road', city: 'Bengaluru', state: 'Karnataka', pin: '560001',
-  phone: '+91 98765 43210', timings: 'Mon–Sat · 10 AM – 1 PM, 6 – 9 PM',
 }
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
@@ -59,14 +53,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
         <p className="hero-credit">Prescripta is made by <a href="https://www.tatvacreative.com/" target="_blank" rel="noopener"><strong>Tatva Creative</strong></a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
       </div>
 
-      <div className="hero-stage" aria-hidden="true">
-        <div className="hero-sheet hero-sheet-3"><div className="lh-frame"><Letterhead design="clarity" data={sample} /></div></div>
-        <div className="hero-sheet hero-sheet-2"><div className="lh-frame"><Letterhead design="executive" data={sample} /></div></div>
-        <figure className="hero-sheet hero-sheet-1">
-          <div className="lh-frame"><Letterhead design="heritage" data={sample} /></div>
-          <figcaption><span>No. 01</span> Heritage</figcaption>
-        </figure>
-      </div>
+      <HeroStack />
     </main>
   )
 }
