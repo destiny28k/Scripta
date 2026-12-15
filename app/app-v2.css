@@ -61,3 +61,68 @@
 .brand-copy-v3 { letter-spacing: 0; gap: 3px; }
 .brand-copy-v3 strong { font-family: var(--font-playfair), Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: .01em; }
 .brand-copy-v3 small { font-size: 9.5px; letter-spacing: .06em; font-weight: 600; color: #b6c4d3; }
+
+/* ===== Admin finishing polish: readable type scale, contained width, crisper cards ===== */
+.admin-main .dashboard-content { max-width: 1280px; padding: 36px 40px 40px; }
+.admin-main .dashboard-content h1 { font-size: 30px; letter-spacing: -.01em; }
+.admin-main .page-subtitle { margin-top: 6px; font-size: 14px; color: #6f7468; }
+.admin-main .panel { border-color: #e6e0d4; border-radius: 14px; box-shadow: 0 1px 2px rgba(30, 40, 30, .04), 0 8px 24px rgba(30, 40, 30, .04); overflow: hidden; }
+.admin-main .panel h2 { font-size: 16px; font-weight: 650; }
+.admin-main .panel h2 + p, .admin-main .panel-header p { font-size: 13px; }
+
+/* Stat cards */
+.admin-main .metric-grid { gap: 16px; }
+.admin-main .metric-card { min-height: 128px; padding: 20px 22px; border-color: #e6e0d4; border-radius: 14px; box-shadow: 0 1px 2px rgba(30, 40, 30, .04), 0 8px 24px rgba(30, 40, 30, .04); transition: transform .15s, box-shadow .15s; }
+.admin-main .metric-card:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(30, 40, 30, .05), 0 12px 28px rgba(30, 40, 30, .07); }
+.admin-main .metric-label { margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: #6f7468; }
+.admin-main .metric-value { font-size: 30px; }
+.admin-main .metric-note { font-size: 12px; }
+
+/* Tables */
+.admin-main .filter-toolbar { gap: 10px; padding: 14px 22px; }
+.admin-main .data-table th { padding: 12px 16px; font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.admin-main .data-table td { padding: 14px 16px; font-size: 13px; vertical-align: middle; }
+.admin-main .data-table td strong { font-size: 13.5px; color: #1f2a24; }
+.admin-main .data-table td small, .admin-main .data-table td span > small { font-size: 12px; }
+.admin-main .data-table th:first-child, .admin-main .data-table td:first-child { padding-left: 22px; }
+.admin-main .data-table th:last-child, .admin-main .data-table td:last-child { padding-right: 22px; }
+.admin-main .data-table tbody tr { transition: background .12s; }
+.admin-main .data-table tbody tr:hover { background: #f8f5ee; }
+.admin-main .status-badge { min-height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; }
+
+/* Latest submissions list */
+.admin-main .recent-list li { padding: 14px 22px; }
+.admin-main .recent-main strong { font-size: 14px; }
+.admin-main .recent-main small, .admin-main .recent-main span { font-size: 12.5px; }
+.admin-main .recent-list time { font-size: 12.5px; color: #6f7468; }
+
+/* Detail drawer */
+.drawer { max-width: 480px; padding: 24px; gap: 18px; }
+.detail-list div { grid-template-columns: 140px 1fr; padding: 11px 0; font-size: 13.5px; }
+
+@media (max-width: 900px) {
+  .admin-main .dashboard-content { padding: 22px 16px 28px; }
+  .admin-main .dashboard-content h1 { font-size: 24px; }
+  .admin-main .metric-grid { gap: 10px; }
+  .admin-main .metric-card { min-height: 0; padding: 16px; }
+  .admin-main .metric-value { font-size: 24px; }
+}
+/* Bring the remaining small labels up to a readable size */
+.admin-sidebar .nav-link span, .nav-link span { font-size: 13.5px; }
+.nav-link span.nav-count { font-size: 11px; }
+.workspace-copy strong { font-size: 13px; }
+.workspace-copy small, .profile-copy small, .brand-copy small { font-size: 11.5px; }
+.breadcrumb span, .breadcrumb strong { font-size: 13px; }
+.admin-topbar .topbar-profile { font-size: 12px; }
+.admin-main .data-table .cell-primary, .admin-main .data-table td strong { font-size: 13.5px; }
+.admin-main .data-table td small { font-size: 12px; }
+.admin-main .doctor-cell .doctor-avatar { font-size: 11px; }
+.admin-main .table-heading p, .admin-main .panel-header p, .admin-main .panel > header p { font-size: 13px; }
+.admin-main .table-heading .button { font-size: 13px; }
+.admin-main .count-pill { font-size: 11.5px; }
+.admin-main .table-pagination, .admin-main .table-pagination span { font-size: 12.5px; }
+.admin-main .filter-select select, .admin-main .global-search input, .admin-main .filter-toolbar input { font-size: 13px; }
+.drawer p, .drawer small { font-size: 12.5px; }
+.drawer strong { font-size: 14px; }
+.drawer figcaption { font-size: 12.5px; }
+.admin-main .filter-toolbar .global-search, .admin-main .filter-toolbar > label:first-child { min-width: 280px; }
