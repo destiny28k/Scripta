@@ -115,3 +115,20 @@
 .mr-submitted-file figure { margin: 0; }
 .mr-submitted-file figcaption { margin-top: 6px; font-size: 11px; color: var(--mr-muted, #6b7a8f); }
 .mr-submitted-file > small { display: block; margin-top: 10px; color: var(--mr-muted, #6b7a8f); font-size: 12px; }
+
+/* Inside page + back cover themes for the sketch designs */
+.pf-vital { --pf-paper: #fff; --pf-ink: #1c2541; --pf-soft: #5b6478; --pf-accent: #b4233a; --pf-line: #e8b4bd; --pf-cover: #fff; --pf-cover-ink: #1c2541; --pf-cover-soft: #5b6478; --pf-head: var(--display); --pf-tint: rgba(180, 35, 58, .06); }
+.pf-sage { --pf-paper: #fff; --pf-ink: #1f3329; --pf-soft: #5a6b62; --pf-accent: #4c7a62; --pf-line: #9db8a6; --pf-cover: #e8efe9; --pf-cover-ink: #1f3329; --pf-cover-soft: #4b5d54; --pf-head: var(--serif); --pf-tint: rgba(76, 122, 98, .08); }
+.pf-aura { --pf-paper: #fffdfa; --pf-ink: #2d3142; --pf-soft: #7a7f93; --pf-accent: #e07a5f; --pf-line: #c9c4f2; --pf-cover: #fffdfa; --pf-cover-ink: #3d348b; --pf-cover-soft: #6b6f86; --pf-head: var(--sans); --pf-tint: #f4f2ff; }
+.pf-monarch { --pf-paper: #fff; --pf-ink: #1d1d1f; --pf-soft: #5b5b62; --pf-accent: #a8843f; --pf-line: #d4af6a; --pf-cover: #1f2124; --pf-cover-ink: #f3efe6; --pf-cover-soft: #cfc6b4; --pf-head: var(--serif); --pf-tint: rgba(212, 175, 106, .12); }
+.pf-studio { --pf-paper: #fff; --pf-ink: #1b1b1f; --pf-soft: #55555f; --pf-accent: #e85d04; --pf-line: #1b1b1f; --pf-cover: #fff; --pf-cover-ink: #1b1b1f; --pf-cover-soft: #55555f; --pf-head: var(--sans); --pf-tint: rgba(232, 93, 4, .07); }
+.pf-monarch .pf-back-grid small { color: #d4af6a; }
+.pf-vital.pf-page-back { border-top: 2.4cqw solid #b4233a; }
+.pf-monarch.pf-page-back { border-bottom: 1.6cqw solid #d4af6a; }
+.pf-studio.pf-page-back { text-align: left; }
+.pf-studio .pf-back-main { align-items: flex-start; }
+.pf-studio .pf-back-grid > div { border-radius: 0; }
+.pf-sketch { width: 16cqw; height: 16cqw; }
+.pf-sketch svg { stroke-width: 1.5; }
+.pf-studio .pf-sketch { margin: 0 0 2.6cqw; }
+.pf-studio .pf-back-foot { justify-content: flex-start; }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SampleLetterhead, type SampleId } from '@/components/sample-designs'
 
 export type LetterheadData = {
   doctor?: string
@@ -19,6 +20,11 @@ export const DESIGNS = [
   { id: 'executive', name: 'Executive', note: 'Navy · bold & modern' },
   { id: 'clarity', name: 'Clarity', note: 'Minimal · teal accent' },
   { id: 'prestige', name: 'Prestige', note: 'Emerald header band' },
+  { id: 'vital', name: 'Vital', note: 'Pulse line · crimson' },
+  { id: 'sage', name: 'Sage', note: 'Side panel · sage green' },
+  { id: 'aura', name: 'Aura', note: 'Soft pastel · friendly' },
+  { id: 'monarch', name: 'Monarch', note: 'Charcoal & gold' },
+  { id: 'studio', name: 'Studio', note: 'Modern · large sketch' },
 ] as const
 
 export type DesignId = (typeof DESIGNS)[number]['id']
@@ -207,6 +213,7 @@ export function Letterhead({ design, data }: { design: DesignId | string | undef
     case 'executive': return <Executive data={data} />
     case 'clarity': return <Clarity data={data} />
     case 'prestige': return <Prestige data={data} />
+    case 'vital': case 'sage': case 'aura': case 'monarch': case 'studio': return <SampleLetterhead design={design as SampleId} data={data} />
     default: return <Heritage data={data} />
   }
 }

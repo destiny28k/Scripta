@@ -6,6 +6,7 @@ import './mr.css'
 import './profile-auth.css'
 import './letterhead.css'
 import './patient-file.css'
+import './samples.css'
 import './landing.css'
 import { Cormorant_Garamond, Montserrat, Playfair_Display } from 'next/font/google'
 

@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { SampleFileCover, type SampleId } from '@/components/sample-designs'
+import { SpecialtyArt } from '@/components/specialty-art'
 import { addressLine, doctorName, fieldGetter, monogram, phone, type DesignId, type LetterheadData } from '@/components/letterhead-designs'
 
 /** A doctor's patient file (folder): front cover, inside page (page 3) and back cover, themed like the letterhead. */
@@ -10,7 +12,10 @@ export const FILE_PAGES = [
 
 export type FilePageId = (typeof FILE_PAGES)[number]['id']
 
+const SKETCH_DESIGNS = ['vital', 'sage', 'aura', 'monarch', 'studio']
+
 function Emblem({ design, data }: { design: string; data: LetterheadData }) {
+  if (SKETCH_DESIGNS.includes(design)) return <span className="pf-emblem pf-sketch"><SpecialtyArt specialty={data.specialization} /></span>
   if (design === 'prestige' || design === 'clarity') {
     return (
       <span className="pf-emblem" aria-hidden="true">
@@ -110,6 +115,7 @@ function Back({ design, data }: { design: string; data: LetterheadData }) {
 
 export function PatientFile({ design, page, data }: { design: DesignId | string | undefined; page: FilePageId; data: LetterheadData }) {
   const d = design ?? 'heritage'
+  if (page === 'front' && SKETCH_DESIGNS.includes(d)) return <SampleFileCover design={d as SampleId} data={data} />
   let body: ReactNode
   if (page === 'inside') body = <Inside data={data} />
   else if (page === 'back') body = <Back design={d} data={data} />

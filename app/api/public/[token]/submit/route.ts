@@ -2,7 +2,7 @@ import { db, env, handle, HttpError, id, json } from '@/lib/server/core'
 
 type Ctx = { params: Promise<{ token: string }> }
 
-const DESIGNS = new Set(['heritage', 'executive', 'clarity', 'prestige'])
+const DESIGNS = new Set(['heritage', 'executive', 'clarity', 'prestige', 'vital', 'sage', 'aura', 'monarch', 'studio'])
 const FILE_TYPES = new Set(['image/jpeg', 'image/png', 'application/pdf'])
 const MAX_FILE = 10 * 1024 * 1024
 
