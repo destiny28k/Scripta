@@ -304,3 +304,7 @@
   .mr-page .mr-hello { padding: 22px 24px; }
   .mr-page .mr-hello h1 { font-size: 24px; }
 }
+/* Compact welcome strip */
+.mr-page .mr-hello { gap: 0; }
+.mr-page .mr-hello .mr-hello-top { align-items: center; }
+@media (min-width: 640px) { .mr-page .mr-hello { padding: 16px 22px; } }

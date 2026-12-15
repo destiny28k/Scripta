@@ -188,16 +188,9 @@ export function MRPortal({ token }: { token: string }) {
           <div className="mr-hello-copy">
             <small>{orgName} · Welcome, {rep.name.split(' ')[0]}</small>
             <h1>Add a new doctor</h1>
-            <p>Fill in the details at the clinic and let the doctor pick a letterhead design.</p>
           </div>
           {mine.length > 0 && <span className="mr-count"><strong>{mine.length}</strong> doctor{mine.length > 1 ? 's' : ''} added</span>}
         </div>
-        <ol className="mr-steps">
-          <li><b>1</b>Doctor details</li>
-          <li><b>2</b>Clinic</li>
-          <li><b>3</b>Design &amp; quantity</li>
-        </ol>
-        <p className="mr-legend">Takes about 2 minutes · fields marked <em>*</em> are required</p>
       </section>
 
       <form className="mr-form" onSubmit={submit} onChange={(e) => setDraft(readDraft(e.currentTarget))}>
