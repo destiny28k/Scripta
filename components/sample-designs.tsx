@@ -33,7 +33,7 @@ function Body() {
 
 export function SampleLetterhead({ design, data }: { design: SampleId; data: LetterheadData }) {
   const f = fieldGetter(data)
-  const spec = data.specialization
+  const spec = data.specialization || 'Cardiology' // match the sample placeholder until one is chosen
   switch (design) {
     case 'vital':
       return (
