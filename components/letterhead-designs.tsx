@@ -13,6 +13,8 @@ export type LetterheadData = {
   pin?: string
   phone?: string
   timings?: string
+  /** Uploaded clinic logo (data URL or same-origin URL); replaces the specialty sketch. */
+  logo?: string
 }
 
 /** Every design ever offered, so older orders still render and keep their name. */
@@ -35,7 +37,7 @@ const CURRENT = ['vital', 'sage', 'aura', 'monarch', 'studio']
 export const DESIGNS = ALL_DESIGNS.filter((d) => CURRENT.includes(d.id))
 export const DEFAULT_DESIGN: DesignId = 'vital'
 
-const SAMPLE: Required<LetterheadData> = {
+const SAMPLE: Required<Omit<LetterheadData, 'logo'>> = {
   doctor: 'Dr. Ananya Mehta',
   degree: 'MBBS, MD',
   specialization: 'Cardiology',
@@ -51,7 +53,7 @@ const SAMPLE: Required<LetterheadData> = {
 
 /** Returns the typed value, or the sample value styled as a placeholder. */
 export function fieldGetter(data: LetterheadData) {
-  return (key: keyof LetterheadData): ReactNode => {
+  return (key: Exclude<keyof LetterheadData, 'logo'>): ReactNode => {
     const v = data[key]?.trim()
     return v ? v : <span className="lh-ph">{SAMPLE[key]}</span>
   }

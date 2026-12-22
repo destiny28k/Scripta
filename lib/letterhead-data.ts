@@ -3,6 +3,12 @@ export const VENDOR_NAME = 'Tatva Creative'
 
 export type SubmissionStatus = 'New' | 'Reviewed'
 
+export type PaperSize = 'A4' | 'A5'
+export const PAPER_SIZES: { id: PaperSize; mm: string; note: string }[] = [
+  { id: 'A4', mm: '210 × 297 mm', note: 'Full page' },
+  { id: 'A5', mm: '148 × 210 mm', note: 'Half page' },
+]
+
 export type MedicalRep = {
   id: string
   name: string
@@ -33,6 +39,8 @@ export type DoctorSubmission = {
   pads: number
   sheetsPerPad: number
   filesQty?: number
+  paperSize?: PaperSize
+  logo?: string
   instructions?: string
   letterheadFile?: string
   design?: string
@@ -40,6 +48,6 @@ export type DoctorSubmission = {
   fileUrl?: string
 }
 
-export const specialties = ['Cardiology', 'Dermatology', 'ENT', 'General Medicine', 'Gynaecology', 'Neurology', 'Orthopaedics', 'Paediatrics', 'Psychiatry', 'Other']
+export const specialties = ['Cardiology', 'Dentistry', 'Dermatology', 'Endocrinology', 'ENT', 'Gastroenterology', 'General Medicine', 'General Surgery', 'Gynaecology', 'Nephrology', 'Neurology', 'Neurosurgery', 'Oncology', 'Ophthalmology', 'Orthopaedics', 'Paediatrics', 'Psychiatry', 'Pulmonology', 'Urology', 'Other']
 export const degrees = ['MBBS', 'MBBS, MD', 'MBBS, MS', 'MBBS, DNB', 'MBBS, DM', 'BDS', 'BAMS', 'BHMS', 'Other']
 export const indianStates = ['Andhra Pradesh', 'Assam', 'Bihar', 'Delhi', 'Gujarat', 'Haryana', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Odisha', 'Punjab', 'Rajasthan', 'Tamil Nadu', 'Telangana', 'Uttar Pradesh', 'West Bengal']

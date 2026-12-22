@@ -22,6 +22,9 @@ export const DELETE = handle(async (_req: Request, ctx: Ctx) => {
   const row = await d.prepare('SELECT file_key FROM submissions WHERE id = ? AND org_id = ?').bind(id, user.orgId).first<{ file_key: string | null }>()
   if (!row) throw new HttpError(404, 'Submission not found.')
   if (row.file_key) await ((await env()).FILES as R2Bucket | undefined)?.delete(row.file_key)
-  await d.prepare('DELETE FROM submissions WHERE id = ? AND org_id = ?').bind(id, user.orgId).run()
+  await d.batch([
+    d.prepare('DELETE FROM submission_logos WHERE submission_id = ?').bind(id),
+    d.prepare('DELETE FROM submissions WHERE id = ? AND org_id = ?').bind(id, user.orgId),
+  ])
   return json({ ok: true })
 })

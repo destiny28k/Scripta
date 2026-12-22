@@ -5,6 +5,8 @@ type Ctx = { params: Promise<{ token: string }> }
 // Only the designs MRs can pick today; older ones remain viewable on past orders.
 const DESIGNS = new Set(['vital', 'sage', 'aura', 'monarch', 'studio'])
 const FILE_TYPES = new Set(['image/jpeg', 'image/png', 'application/pdf'])
+const LOGO = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/
+const MAX_LOGO = 900_000 // characters; the form shrinks logos well below this
 const MAX_FILE = 10 * 1024 * 1024
 
 /** Public: an MR submits a doctor (multipart form, optional letterhead file). */
@@ -38,6 +40,10 @@ export const POST = handle(async (req: Request, ctx: Ctx) => {
   const filesQty = Math.min(5000, Math.max(0, Math.round(Number(get('files', 6)) || 0)))
   const design = DESIGNS.has(get('design')) ? get('design') : 'vital'
 
+  const paperSize = get('paperSize') === 'A5' ? 'A5' : 'A4'
+  const logo = String(form.get('logo') ?? '')
+  if (logo && (logo.length > MAX_LOGO || !LOGO.test(logo))) throw new HttpError(400, 'We couldn’t use that logo. Please try a smaller JPG or PNG.')
+
   const subId = id('doc')
   let fileKey: string | null = null
   let fileName: string | null = null
@@ -51,16 +57,16 @@ export const POST = handle(async (req: Request, ctx: Ctx) => {
     await bucket.put(fileKey, file.stream(), { httpMetadata: { contentType: file.type } })
   }
 
-  await d
+  const insert = d
     .prepare(
-      `INSERT INTO submissions (id, org_id, rep_id, rep_name, doctor, degree, specialization, registration, clinic, address, city, state, pin, phone, timings, design, pads, sheets_per_pad, files_qty, instructions, file_key, file_name)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, ?, ?, ?, ?)`,
+      `INSERT INTO submissions (id, org_id, rep_id, rep_name, doctor, degree, specialization, registration, clinic, address, city, state, pin, phone, timings, design, pads, sheets_per_pad, files_qty, instructions, file_key, file_name, paper_size, has_logo)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 100, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       subId, rep.org_id, rep.id, rep.name, `Dr. ${name}`, required.qualification, required.specialization, required.registration,
       required.clinic, required.address, required.city, required.state, required.pin, rawPhone ? `+91 ${rawPhone}` : '',
-      get('timings', 120), design, pads, filesQty, get('instructions', 1000), fileKey, fileName,
+      get('timings', 120), design, pads, filesQty, get('instructions', 1000), fileKey, fileName, paperSize, logo ? 1 : 0,
     )
-    .run()
+  await d.batch(logo ? [insert, d.prepare('INSERT INTO submission_logos (submission_id, data) VALUES (?, ?)').bind(subId, logo)] : [insert])
   return json({ ok: true, id: subId, doctor: `Dr. ${name}` }, 201)
 })

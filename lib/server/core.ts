@@ -161,7 +161,8 @@ export function mapSubmission(r: Record<string, unknown>) {
   return {
     id: r.id, doctor: r.doctor, degree: r.degree, specialization: r.specialization, registration: r.registration,
     clinic: r.clinic, address: r.address, city: r.city, state: r.state, pin: r.pin, phone: r.phone,
-    timings: r.timings, design: r.design, pads: r.pads, sheetsPerPad: r.sheets_per_pad, filesQty: Number(r.files_qty ?? 0), instructions: r.instructions,
+    timings: r.timings, design: r.design, pads: r.pads, sheetsPerPad: r.sheets_per_pad, filesQty: Number(r.files_qty ?? 0), paperSize: r.paper_size ?? 'A4',
+    logo: r.has_logo ? `/api/submissions/${r.id}/logo` : undefined, instructions: r.instructions,
     mrId: r.rep_id, mrName: r.rep_name, status: r.status, date: String(r.created_at).slice(0, 10),
     letterheadFile: r.file_name ?? undefined, fileUrl: r.file_key ? `/api/files/${r.id}` : undefined,
   }

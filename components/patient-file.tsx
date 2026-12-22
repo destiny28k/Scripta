@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { SampleFileCover, type SampleId } from '@/components/sample-designs'
-import { SpecialtyArt } from '@/components/specialty-art'
+import { LogoOrArt } from '@/components/specialty-art'
 import { addressLine, doctorName, fieldGetter, monogram, phone, type DesignId, type LetterheadData } from '@/components/letterhead-designs'
 
-/** A doctor's patient file (folder): front cover, inside page (page 3) and back cover, themed like the letterhead. */
+/** A doctor's patient file (folder): front cover, inside page and back cover, themed like the letterhead. */
 export const FILE_PAGES = [
   { id: 'front', name: 'Front cover' },
   { id: 'inside', name: 'Inside page' },
@@ -15,7 +15,7 @@ export type FilePageId = (typeof FILE_PAGES)[number]['id']
 const SKETCH_DESIGNS = ['vital', 'sage', 'aura', 'monarch', 'studio']
 
 function Emblem({ design, data }: { design: string; data: LetterheadData }) {
-  if (SKETCH_DESIGNS.includes(design)) return <span className="pf-emblem pf-sketch"><SpecialtyArt specialty={data.specialization} /></span>
+  if (data.logo || SKETCH_DESIGNS.includes(design)) return <span className={`pf-emblem pf-sketch ${data.logo ? 'has-logo' : ''}`}><LogoOrArt logo={data.logo} specialty={data.specialization || 'Cardiology'} /></span>
   if (design === 'prestige' || design === 'clarity') {
     return (
       <span className="pf-emblem" aria-hidden="true">
@@ -65,12 +65,13 @@ function Inside({ data }: { data: LetterheadData }) {
   return (
     <>
       <div className="pf-inside-head">
-        <div>
-          <strong>{doctorName(data)}</strong>
-          <span>{f('degree')} · {f('specialization')}</span>
+        {data.logo && <img className="pf-inside-logo" src={data.logo} alt="" />}
+        <div className="pf-inside-main">
+          <strong>{f('clinic')}</strong>
+          <span>{doctorName(data)} · {f('degree')}</span>
         </div>
         <div className="pf-inside-clinic">
-          <strong>{f('clinic')}</strong>
+          <span>{f('specialization')}</span>
           <span>{phone(data)}</span>
         </div>
       </div>

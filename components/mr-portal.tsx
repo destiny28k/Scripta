@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent, ReactNode } from 'react'
-import { Building2, Camera, CheckCircle2, ChevronLeft, ChevronRight, Eye, FileText, FolderOpen, Link2Off, Palette, Plus, ShieldCheck, Stethoscope, X } from 'lucide-react'
+import { Building2, Camera, CheckCircle2, ChevronLeft, ChevronRight, Eye, FileText, FolderOpen, ImagePlus, Link2Off, Palette, Plus, ShieldCheck, Stethoscope, X } from 'lucide-react'
 import { DEFAULT_DESIGN, DESIGNS, Letterhead, type DesignId, type LetterheadData } from '@/components/letterhead-designs'
 import { FILE_PAGES, PatientFile, type FilePageId } from '@/components/patient-file'
-import { PRODUCT_NAME, VENDOR_NAME, degrees, indianStates, specialties, type DoctorSubmission } from '@/lib/letterhead-data'
+import { PAPER_SIZES, PRODUCT_NAME, VENDOR_NAME, degrees, indianStates, specialties, type DoctorSubmission, type PaperSize } from '@/lib/letterhead-data'
 import { formatDate, initials, submitDoctor, todayIso, usePublicLink } from '@/lib/store'
 import { BrandMark, Toast } from '@/components/letterhead-ui'
+import { shrinkLogo } from '@/lib/logo'
 
 type FieldProps = {
   label: string
@@ -78,8 +79,13 @@ export function MRPortal({ token }: { token: string }) {
   const [design, setDesign] = useState<DesignId>(DEFAULT_DESIGN)
   const [showPreview, setShowPreview] = useState<null | { product: Product; page: FilePageId }>(null)
   const [files, setFiles] = useState(0)
-  const [draft, setDraft] = useState<LetterheadData>({})
-  const [lastSubmitted, setLastSubmitted] = useState<{ design: DesignId; data: LetterheadData; pads: number; files: number } | null>(null)
+  const [paperSize, setPaperSize] = useState<PaperSize>('A4')
+  const [logo, setLogo] = useState('')
+  const [logoError, setLogoError] = useState('')
+  const logoInput = useRef<HTMLInputElement>(null)
+  const [fields, setDraft] = useState<LetterheadData>({})
+  const draft: LetterheadData = logo ? { ...fields, logo } : fields
+  const [lastSubmitted, setLastSubmitted] = useState<{ design: DesignId; data: LetterheadData; pads: number; files: number; paperSize: PaperSize } | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const clearToast = useCallback(() => setToast(''), [])
 
@@ -119,6 +125,18 @@ export function MRPortal({ token }: { token: string }) {
   }
   const removeFile = () => { setFile(null); setPreview(''); if (fileInput.current) fileInput.current.value = '' }
 
+  const onLogo = async (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.currentTarget.files?.[0]
+    if (!f) return
+    setLogoError('')
+    try {
+      setLogo(await shrinkLogo(f))
+    } catch (err) {
+      setLogoError(err instanceof Error ? err.message : 'We couldn’t read that image.')
+    }
+  }
+  const removeLogo = () => { setLogo(''); setLogoError(''); if (logoInput.current) logoInput.current.value = '' }
+
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
@@ -126,6 +144,8 @@ export function MRPortal({ token }: { token: string }) {
     body.set('design', design)
     body.set('pads', String(pads))
     body.set('files', String(files))
+    body.set('paperSize', paperSize)
+    if (logo) body.set('logo', logo)
     if (file) body.set('letterhead', file)
     setBusy(true)
     setSubmitError('')
@@ -135,7 +155,9 @@ export function MRPortal({ token }: { token: string }) {
       removeFile()
       setPads(4)
       setFiles(0)
-      setLastSubmitted({ design, data: draft, pads, files })
+      removeLogo()
+      setPaperSize('A4')
+      setLastSubmitted({ design, data: draft, pads, files, paperSize })
       setDraft({})
       setJustSubmitted(res.doctor)
       setToast('Submitted successfully')
@@ -156,7 +178,7 @@ export function MRPortal({ token }: { token: string }) {
           {lastSubmitted && (
             <div className="mr-submitted-preview">
               <div className="lh-frame"><Letterhead design={lastSubmitted.design} data={lastSubmitted.data} /></div>
-              <small>{DESIGNS.find((d) => d.id === lastSubmitted.design)?.name} letterhead · {lastSubmitted.pads} pad{lastSubmitted.pads > 1 ? 's' : ''} ({lastSubmitted.pads * 100} sheets)</small>
+              <small>{DESIGNS.find((d) => d.id === lastSubmitted.design)?.name} letterhead · {lastSubmitted.paperSize} · {lastSubmitted.pads} pad{lastSubmitted.pads > 1 ? 's' : ''} ({lastSubmitted.pads * 100} sheets)</small>
             </div>
           )}
           {lastSubmitted && lastSubmitted.files > 0 && (
@@ -210,6 +232,23 @@ export function MRPortal({ token }: { token: string }) {
           <SelectField name="state" label="State" options={indianStates} />
           <Field name="pin" label="PIN code" inputMode="numeric" placeholder="560001" pattern="[1-9][0-9]{5}" maxLength={6} autoComplete="postal-code" />
           <Field name="timings" label="Clinic timings" placeholder="e.g. Mon–Sat · 10 AM – 1 PM, 6 – 9 PM" required={false} wide />
+          <div className="mr-field mr-field-wide">
+            <span className="mr-label">Clinic logo<small>Optional</small></span>
+            {logo ? (
+              <div className="mr-file mr-logo-file">
+                <img src={logo} alt="Clinic logo" />
+                <span><strong>Logo added</strong><small>Shown on the letterhead and patient file</small></span>
+                <button type="button" onClick={removeLogo} aria-label="Remove logo"><X aria-hidden="true" /></button>
+              </div>
+            ) : (
+              <label htmlFor="clinic-logo" className={`mr-dropzone ${logoError ? 'mr-dropzone-error' : ''}`}>
+                <span className="mr-dropzone-icon"><ImagePlus aria-hidden="true" /></span>
+                <span><strong>Upload clinic logo</strong><small>JPG or PNG · without one we use the specialty symbol</small></span>
+              </label>
+            )}
+            <input id="clinic-logo" ref={logoInput} className="visually-hidden-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={onLogo} />
+            {logoError && <small className="mr-error" role="alert">{logoError}</small>}
+          </div>
         </Section>
 
         <section className="mr-section mr-design-section">
@@ -252,7 +291,17 @@ export function MRPortal({ token }: { token: string }) {
           </div>
         </section>
 
-        <Section icon={<FileText aria-hidden="true" />} title="Current letterhead & quantity" sub="Optional photo helps the design team">
+        <Section icon={<FileText aria-hidden="true" />} title="Size & quantity" sub="Tell the printer exactly what to make">
+          <fieldset className="mr-field mr-field-wide mr-sizes">
+            <legend className="mr-label">Letterhead size<em aria-hidden="true">*</em></legend>
+            {PAPER_SIZES.map((p) => (
+              <label key={p.id} className="mr-size">
+                <input type="radio" name="paperSize" value={p.id} checked={paperSize === p.id} onChange={() => setPaperSize(p.id)} />
+                <i className={`mr-size-sheet is-${p.id.toLowerCase()}`} aria-hidden="true" />
+                <span><strong>{p.id}</strong><small>{p.note} · {p.mm}</small></span>
+              </label>
+            ))}
+          </fieldset>
           <div className="mr-field mr-field-wide">
             <span className="mr-label">Photo of current letterhead<small>Optional</small></span>
             {file ? (
@@ -304,7 +353,7 @@ export function MRPortal({ token }: { token: string }) {
         </div>
       </form>
 
-      {showPreview && <PreviewModal data={draft} design={design} pads={pads} files={files} initial={showPreview} onDesign={setDesign} onClose={() => setShowPreview(null)} />}
+      {showPreview && <PreviewModal data={draft} design={design} pads={pads} files={files} paperSize={paperSize} initial={showPreview} onDesign={setDesign} onClose={() => setShowPreview(null)} />}
       <History list={mine.slice(0, 5)} title="Your recent submissions" />
       <Toast message={toast} onDone={clearToast} />
     </Shell>
@@ -313,7 +362,7 @@ export function MRPortal({ token }: { token: string }) {
 
 type Product = 'letterhead' | 'file'
 
-function PreviewModal({ data, design, pads, files, initial, onDesign, onClose }: { data: LetterheadData; design: DesignId; pads: number; files: number; initial: { product: Product; page: FilePageId }; onDesign: (d: DesignId) => void; onClose: () => void }) {
+function PreviewModal({ data, design, pads, files, paperSize, initial, onDesign, onClose }: { data: LetterheadData; design: DesignId; pads: number; files: number; paperSize: PaperSize; initial: { product: Product; page: FilePageId }; onDesign: (d: DesignId) => void; onClose: () => void }) {
   const [product, setProduct] = useState<Product>(initial.product)
   const [page, setPage] = useState<FilePageId>(initial.page)
   const index = DESIGNS.findIndex((d) => d.id === design)
@@ -379,7 +428,7 @@ function PreviewModal({ data, design, pads, files, initial, onDesign, onClose }:
           ))}
         </div>
         <div className="mr-preview-actions">
-          <span>{product === 'file' ? (files ? `${files} patient files` : 'No files added yet') : `${pads} pad${pads > 1 ? 's' : ''} · ${pads * 100} sheets`}</span>
+          <span>{product === 'file' ? (files ? `${files} patient files` : 'No files added yet') : `${paperSize} · ${pads} pad${pads > 1 ? 's' : ''} · ${pads * 100} sheets`}</span>
           <button type="button" className="mr-primary" onClick={onClose}>Use {current.name} design</button>
         </div>
       </footer>

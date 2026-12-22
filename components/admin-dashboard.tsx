@@ -26,7 +26,7 @@ import {
   X,
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { type DoctorSubmission, type MedicalRep, type SubmissionStatus } from '@/lib/letterhead-data'
+import { PAPER_SIZES, type DoctorSubmission, type MedicalRep, type SubmissionStatus } from '@/lib/letterhead-data'
 import { createRep, formatDate, initials, logout, setSubmissionStatus, todayIso, updateProfile, updateRep, useMe, useReps, useSubmissions, type Me } from '@/lib/store'
 import { BrandMark, StatusBadge, Toast } from '@/components/letterhead-ui'
 import { ALL_DESIGNS, Letterhead } from '@/components/letterhead-designs'
@@ -50,8 +50,8 @@ function daysAgo(iso: string) {
 }
 
 function exportCsv(rows: DoctorSubmission[]) {
-  const headers = ['ID', 'Doctor', 'Degree', 'Specialization', 'Registration', 'Clinic', 'Address', 'City', 'State', 'PIN', 'Phone', 'MR', 'Date', 'Status', 'Pads', 'Sheets/Pad', 'Patient files', 'Instructions']
-  const lines = rows.map((r) => [r.id, r.doctor, r.degree, r.specialization, r.registration, r.clinic, r.address, r.city, r.state, r.pin, r.phone, r.mrName, r.date, r.status, r.pads, r.sheetsPerPad, r.filesQty ?? 0, r.instructions ?? ''])
+  const headers = ['ID', 'Doctor', 'Degree', 'Specialization', 'Registration', 'Clinic', 'Address', 'City', 'State', 'PIN', 'Phone', 'MR', 'Date', 'Status', 'Paper size', 'Pads', 'Sheets/Pad', 'Patient files', 'Instructions']
+  const lines = rows.map((r) => [r.id, r.doctor, r.degree, r.specialization, r.registration, r.clinic, r.address, r.city, r.state, r.pin, r.phone, r.mrName, r.date, r.status, r.paperSize ?? 'A4', r.pads, r.sheetsPerPad, r.filesQty ?? 0, r.instructions ?? ''])
   const csv = [headers, ...lines].map((line) => line.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(',')).join('\n')
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
   const a = document.createElement('a')
@@ -260,7 +260,7 @@ function SubmissionsTab({ subs, reps, notify }: { subs: DoctorSubmission[]; reps
                 <td><div className="doctor-cell"><span className="doctor-avatar">{initials(s.doctor)}</span><span><strong>{s.doctor}</strong><small>{s.id} · {s.degree}</small></span></div></td>
                 <td>{s.specialization}</td>
                 <td>{s.clinic}</td>
-                <td><span className="cell-primary">{s.pads} pad{s.pads > 1 ? 's' : ''}</span><small className={`cell-secondary ${s.filesQty ? 'has-files' : ''}`}>{s.filesQty ? `+ ${s.filesQty} patient files` : 'Letterhead only'}</small></td>
+                <td><span className="cell-primary"><b className="size-tag">{s.paperSize ?? 'A4'}</b>{s.pads} pad{s.pads > 1 ? 's' : ''}</span><small className={`cell-secondary ${s.filesQty ? 'has-files' : ''}`}>{s.filesQty ? `+ ${s.filesQty} patient files` : 'Letterhead only'}</small></td>
                 <td><span className="cell-primary">{s.city}</span><small className="cell-secondary">{s.state}</small></td>
                 <td>{s.mrName}</td>
                 <td className="date-cell">{formatDate(s.date)}</td>
@@ -288,7 +288,7 @@ function SubmissionDrawer({ sub, onClose, onStatus }: { sub: DoctorSubmission; o
   const rows: [string, string][] = [
     ['Qualification', sub.degree], ['Specialization', sub.specialization], ['Registration no.', sub.registration],
     ['Hospital / clinic', sub.clinic], ['Address', [sub.address, sub.city, sub.state, sub.pin].filter(Boolean).join(', ')],
-    ['Phone', sub.phone || '—'], ['Timings', sub.timings || '—'], ['Design', ALL_DESIGNS.find((d) => d.id === sub.design)?.name ?? 'Heritage'], ['Pads', `${sub.pads} × ${sub.sheetsPerPad} sheets`], ['Patient files', sub.filesQty ? `${sub.filesQty} files` : 'None'], ['Letterhead file', sub.letterheadFile || 'Not uploaded'],
+    ['Phone', sub.phone || '—'], ['Timings', sub.timings || '—'], ['Design', ALL_DESIGNS.find((d) => d.id === sub.design)?.name ?? 'Heritage'], ['Paper size', sub.paperSize ?? 'A4'], ['Pads', `${sub.pads} × ${sub.sheetsPerPad} sheets`], ['Patient files', sub.filesQty ? `${sub.filesQty} files` : 'None'], ['Letterhead file', sub.letterheadFile || 'Not uploaded'],
     ['Instructions', sub.instructions || '—'], ['Submitted by', sub.mrName], ['Submitted on', formatDate(sub.date)],
   ]
   return (
@@ -301,6 +301,11 @@ function SubmissionDrawer({ sub, onClose, onStatus }: { sub: DoctorSubmission; o
         <div className="drawer-preview">
           <div className="lh-frame"><Letterhead design={sub.design} data={sub} /></div>
           <p>Letterhead preview as chosen by {sub.mrName}</p>
+        </div>
+        <div className="drawer-print">
+          <div><small>Print size</small><strong>{sub.paperSize ?? 'A4'}</strong><span>{PAPER_SIZES.find((p) => p.id === (sub.paperSize ?? 'A4'))?.mm}</span></div>
+          <div><small>Quantity</small><strong>{sub.pads} pad{sub.pads > 1 ? 's' : ''}</strong><span>{sub.pads * sub.sheetsPerPad} sheets</span></div>
+          <div><small>Clinic logo</small>{sub.logo ? <a href={sub.logo} download={`${sub.id}-logo`}><img src={sub.logo} alt="" />Download</a> : <span>Not provided</span>}</div>
         </div>
         <div className="drawer-file">
           <div className="drawer-file-head">

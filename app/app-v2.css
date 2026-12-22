@@ -122,7 +122,18 @@
 .admin-main .count-pill { font-size: 11.5px; }
 .admin-main .table-pagination, .admin-main .table-pagination span { font-size: 12.5px; }
 .admin-main .filter-select select, .admin-main .global-search input, .admin-main .filter-toolbar input { font-size: 13px; }
-.drawer p, .drawer small { font-size: 12.5px; }
-.drawer strong { font-size: 14px; }
+.drawer p:not(.lh-frame *), .drawer small:not(.lh-frame *) { font-size: 12.5px; }
+.drawer strong:not(.lh-frame *) { font-size: 14px; }
 .drawer figcaption { font-size: 12.5px; }
 .admin-main .filter-toolbar .global-search, .admin-main .filter-toolbar > label:first-child { min-width: 280px; }
+
+/* Print details on orders */
+.size-tag { display: inline-block; margin-right: 8px; padding: 2px 7px; border-radius: 5px; background: #e3f2ef; color: #11594a; font-size: 11.5px; font-weight: 700; }
+.drawer-print { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #e3e8ef; border-radius: 14px; }
+.drawer-print > div { display: flex; flex-direction: column; gap: 3px; padding: 14px; border-left: 1px solid #e3e8ef; }
+.drawer-print > div:first-child { border-left: 0; }
+.drawer-print small { color: #6b7a8f; }
+.drawer-print strong { font-size: 18px; }
+.drawer-print span, .drawer-print a { font-size: 12.5px; color: #4b5b6d; }
+.drawer-print a { display: flex; flex-direction: column; gap: 4px; color: #11594a; font-weight: 600; }
+.drawer-print img { width: 100%; height: 36px; object-fit: contain; object-position: left; }
